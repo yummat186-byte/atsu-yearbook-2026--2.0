@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0d12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Atsu User Yearbook 2026 — Nominations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --card: #151922;
+      --card-2: #1a1f2b;
+      --line: rgba(255,255,255,.08);
+      --line-strong: rgba(255,255,255,.14);
+      --text: #eef1f6;
+      --muted: #98a1b3;
+      --dim: #6b7385;
+      --teal: #2dd4bf;
+      --teal-deep: #0d9488;
+      --indigo: #818cf8;
+      --pink: #f472b6;
+      --amber: #fbbf24;
+      --red: #f87171;
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-bottom: calc(104px + env(safe-area-inset-bottom));
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: rgba(45,212,191,.35); color: #fff; }
+    .hidden { display: none !important; }
+    [hidden] { display: none !important; }
+
+    /* ---------- Aurora background ---------- */
+    .aurora {
+      position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+      background: radial-gradient(1200px 800px at 50% -10%, rgba(45,212,191,.08), transparent 60%), var(--bg);
+    }
+    .blob {
+      position: absolute; width: 62vmax; height: 62vmax; border-radius: 50%;
+      background: radial-gradient(circle at 50% 50%, rgba(45,212,191,.22), rgba(45,212,191,0) 65%);
+      will-change: transform;
+    }
+    .blob.b1 { top: -22vmax; left: -18vmax; animation: drift1 26s ease-in-out infinite alternate; }
+    .blob.b2 {
+      top: 18vmax; right: -26vmax;
+      background: radial-gradient(circle at 50% 50%, rgba(129,140,248,.2), rgba(129,140,248,0) 65%);
+      animation: drift2 32s ease-in-out infinite alternate;
+    }
+    .blob.b3 {
+      bottom: -26vmax; left: -12vmax;
+      background: radial-gradient(circle at 50% 50%, rgba(244,114,182,.14), rgba(244,114,182,0) 65%);
+      animation: drift3 38s ease-in-out infinite alternate;
+    }
+    @keyframes drift1 { to { transform: translate3d(8vmax, 6vmax, 0) scale(1.1); } }
+    @keyframes drift2 { to { transform: translate3d(-7vmax, 9vmax, 0) scale(1.08); } }
+    @keyframes drift3 { to { transform: translate3d(9vmax, -6vmax, 0) scale(1.12); } }
+    .aurora::after {
+      content: ""; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 44px 44px;
+      -webkit-mask-image: radial-gradient(circle at 50% 30%, black, transparent 75%);
+      mask-image: radial-gradient(circle at 50% 30%, black, transparent 75%);
+    }
+
+    .app { max-width: 520px; margin: 0 auto; padding: calc(18px + env(safe-area-inset-top)) 16px 0; }
+
+    /* ---------- Views ---------- */
+    .view { display: none; }
+    .view.active { display: block; animation: viewIn .4s cubic-bezier(.2,.8,.2,1); }
+    @keyframes viewIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .view.stagger .cat-card { animation: riseIn .45s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 35ms); }
+    .view.stagger .stagger-item { animation: riseIn .5s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 55ms); }
+
+    /* ---------- Hero ---------- */
+    .hero { position: relative; text-align: center; padding: 6px 4px 24px; }
+    .hero-art { position: relative; height: 150px; display: flex; align-items: center; justify-content: center; margin-bottom: 4px; }
+    .hero-art::after {
+      content: ""; position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%);
+      width: 160px; height: 22px; border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(45,212,191,.28), transparent 70%);
+      filter: blur(4px);
+    }
+    .hero-book {
+      width: 116px; height: auto; position: relative; z-index: 1;
+      filter: drop-shadow(0 18px 30px rgba(45,212,191,.25));
+      animation: floaty 5.5s ease-in-out infinite;
+    }
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+    .spark { position: absolute; font-size: 14px; animation: twinkle 2.6s ease-in-out infinite; line-height: 1; }
+    .s1 { top: 12%; left: 22%; color: var(--teal); animation-delay: .2s; }
+    .s2 { top: 20%; right: 20%; color: var(--indigo); animation-delay: .9s; font-size: 18px; }
+    .s3 { bottom: 18%; left: 27%; color: var(--amber); animation-delay: 1.4s; }
+    .s4 { bottom: 24%; right: 25%; color: var(--pink); animation-delay: .6s; font-size: 12px; }
+    @keyframes twinkle {
+      0%, 100% { opacity: .25; transform: scale(.7) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.15) rotate(20deg); }
+    }
+    .float-page {
+      position: absolute; width: 26px; height: 34px; border-radius: 4px;
+      background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.03));
+      border: 1px solid rgba(255,255,255,.12);
+      animation: rise 7s linear infinite; opacity: 0; pointer-events: none;
+    }
+    .fp1 { left: 16%; bottom: 8%; animation-delay: 0s; }
+    .fp2 { right: 15%; bottom: 14%; animation-delay: 2.4s; width: 20px; height: 26px; }
+    .fp3 { left: 33%; bottom: 2%; animation-delay: 4.5s; width: 16px; height: 22px; }
+    @keyframes rise {
+      0% { opacity: 0; transform: translateY(10px) rotate(-8deg); }
+      15% { opacity: .8; }
+      80% { opacity: .5; }
+      100% { opacity: 0; transform: translateY(-120px) rotate(14deg); }
+    }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--teal); background: rgba(45,212,191,.1); border: 1px solid rgba(45,212,191,.25);
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;
+    }
+    .hero-title {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: clamp(34px, 9.5vw, 44px); line-height: 1.02; letter-spacing: -.03em;
+      font-weight: 700; margin: 0 0 10px;
+    }
+    .hero-title .grad {
+      background: linear-gradient(90deg, #5eead4, #818cf8, #f472b6, #818cf8, #5eead4);
+      background-size: 200% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: shimmer 6s ease-in-out infinite alternate;
+    }
+    @keyframes shimmer { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+    .hero-sub { color: var(--muted); font-size: 14px; max-width: 340px; margin: 0 auto 10px; }
+    .credits { font-size: 11.5px; color: var(--dim); margin-bottom: 4px; }
+    .credits b { color: #a5b4fc; font-weight: 600; }
+
+    .countdown-wrap { margin-top: 18px; }
+    .countdown-label {
+      font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim);
+      margin-bottom: 8px; font-weight: 600;
+    }
+    .countdown { display: flex; justify-content: center; gap: 8px; }
+    .cd-box {
+      min-width: 58px; padding: 8px 4px 6px; border-radius: 14px;
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border: 1px solid var(--line);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    }
+    .cd-box span {
+      display: block; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700;
+      font-variant-numeric: tabular-nums; letter-spacing: .02em; color: #fff;
+    }
+    .cd-box small {
+      display: block; font-size: 9px; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--dim); margin-top: 2px;
+    }
+    .cd-box.pop span { animation: cdPop .35s ease; }
+    @keyframes cdPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.18); color: var(--teal); }
+      100% { transform: scale(1); }
+    }
+
+    /* ---------- Section heads & cards ---------- */
+    .section-head { margin: 4px 2px 14px; }
+    .section-head h2 {
+      font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700;
+      letter-spacing: -.02em; margin: 0 0 4px;
+    }
+    .section-head p { margin: 0; color: var(--muted); font-size: 13px; }
+    .card {
+      background-color: var(--card);
+      background-image: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.015));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 32px rgba(0,0,0,.28);
+    }
+
+    /* ---------- Form ---------- */
+    .form-card { padding: 18px 16px 16px; display: flex; flex-direction: column; gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label {
+      font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .04em;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .field .opt {
+      font-weight: 500; color: var(--dim); font-size: 10.5px; text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+    input, select {
+      width: 100%; background: #0e1118; border: 1px solid var(--line-strong);
+      color: var(--text); border-radius: 12px; padding: 12px 13px; font-size: 16px;
+      font-family: inherit; outline: none; appearance: none; -webkit-appearance: none;
+      transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+    input::placeholder { color: var(--dim); }
+    input:focus, select:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(45,212,191,.16);
+      background: #10141d;
+    }
+    .select-wrap { position: relative; }
+    .select-wrap select { padding-right: 38px; }
+    .select-wrap .chev {
+      position: absolute; right: 13px; top: 50%; transform: translateY(-50%);
+      color: var(--muted); pointer-events: none; font-size: 12px;
+    }
+    select option { background: #10141d; color: #eef1f6; }
+    .count { font-size: 10.5px; color: var(--dim); font-variant-numeric: tabular-nums; font-weight: 500; }
+    .count.near { color: var(--amber); }
+    .count.max { color: var(--red); }
+
+    .ticket {
+      position: relative; border-radius: 16px; padding: 14px 14px 12px;
+      border: 1px solid transparent;
+      background:
+        linear-gradient(#121722, #121722) padding-box,
+        linear-gradient(120deg, var(--teal), var(--indigo), var(--pink), var(--teal)) border-box;
+      background-size: 100% 100%, 300% 300%;
+      animation: borderShift 6s ease-in-out infinite alternate;
+      overflow: hidden;
+    }
+    @keyframes borderShift { from { background-position: 0 0, 0% 0%; } to { background-position: 0 0, 100% 100%; } }
+    .ticket.bump { animation: bump .25s ease, borderShift 6s ease-in-out infinite alternate; }
+    @keyframes bump { 50% { transform: scale(1.015); } }
+    .ticket-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; }
+    .ticket-label { font-size: 9px; letter-spacing: .16em; color: var(--dim); font-weight: 700; flex: none; }
+    .ticket-cat {
+      font-size: 10.5px; font-weight: 700; color: var(--teal);
+      background: rgba(45,212,191,.12); padding: 2px 8px; border-radius: 999px;
+      border: 1px solid rgba(45,212,191,.25);
+      max-width: 66%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .ticket-name {
+      font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 700;
+      color: #fff; margin-bottom: 2px; word-break: break-word;
+    }
+    .ticket-reason {
+      font-size: 12.5px; color: var(--muted); font-style: italic;
+      min-height: 18px; margin-bottom: 8px; word-break: break-word;
+    }
+    .ticket-foot {
+      display: flex; justify-content: space-between; font-size: 10.5px; color: var(--dim);
+      border-top: 1px dashed rgba(255,255,255,.12); padding-top: 7px;
+    }
+    .ticket-spark { color: var(--teal); animation: twinkle 2.4s ease-in-out infinite; }
+
+    .btn {
+      position: relative; border: none; border-radius: 14px; padding: 13px 16px;
+      font-size: 14.5px; font-weight: 700; font-family: inherit; cursor: pointer;
+      transition: transform .12s ease, filter .2s, box-shadow .2s;
+      overflow: hidden; text-decoration: none; display: inline-flex;
+      align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn:active { transform: scale(.975); }
+    .btn.primary {
+      background: linear-gradient(135deg, #14b8a6, #0d9488 55%, #0f766e);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(20,184,166,.28), inset 0 1px 0 rgba(255,255,255,.25);
+    }
+    .btn.primary::after {
+      content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent);
+      transform: skewX(-20deg); animation: sweep 3.6s ease-in-out infinite;
+    }
+    @keyframes sweep { 0%, 55% { left: -60%; } 85%, 100% { left: 130%; } }
+    .btn.ghost {
+      background: rgba(255,255,255,.04); border: 1px solid var(--line-strong);
+      color: var(--muted); font-weight: 600; font-size: 13px; padding: 11px;
+    }
+    .btn.ghost:active { background: rgba(255,255,255,.08); }
+
+    .shake { animation: shake .4s ease; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(3px); }
+    }
+
+    /* ---------- Your nominations ---------- */
+    .your-noms { padding: 16px; margin-top: 16px; }
+    .yn-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .yn-head h3 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 16px; }
+    .pill {
+      font-size: 11px; font-weight: 700; background: rgba(45,212,191,.14); color: var(--teal);
+      border: 1px solid rgba(45,212,191,.25); padding: 2px 9px; border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .nom-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .nom-item {
+      display: flex; gap: 10px; align-items: flex-start;
+      background: rgba(255,255,255,.03); border: 1px solid var(--line);
+      border-radius: 14px; padding: 10px 12px;
+      animation: riseIn .4s cubic-bezier(.2,.8,.2,1) both;
+    }
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(10px) scale(.98); }
+      to { opacity: 1; transform: none; }
+    }
+    .nom-item.removing { animation: collapseOut .28s ease forwards; }
+    @keyframes collapseOut { to { opacity: 0; transform: translateX(30px) scale(.96); } }
+    .ni-body { flex: 1; min-width: 0; }
+    .nom-cat {
+      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em;
+      color: var(--teal); margin-bottom: 2px;
+    }
+    .nom-name { font-weight: 700; font-size: 14px; word-break: break-word; }
+    .nom-reason { font-size: 12px; color: var(--muted); font-style: italic; word-break: break-word; }
+    .icon-btn {
+      background: rgba(255,255,255,.05); border: 1px solid var(--line); color: var(--dim);
+      width: 28px; height: 28px; border-radius: 9px; display: flex; align-items: center;
+      justify-content: center; cursor: pointer; flex: none; font-size: 12px;
+      transition: transform .15s, background .2s, color .2s;
+    }
+    .icon-btn:active { transform: scale(.9); background: rgba(248,113,113,.15); color: var(--red); }
+    .empty-note { font-size: 12.5px; color: var(--dim); text-align: center; padding: 10px 0 4px; }
+
+    /* ---------- Categories ---------- */
+    .search-wrap { position: relative; margin-bottom: 12px; }
+    .search-wrap svg {
+      position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+      width: 16px; height: 16px; color: var(--dim); pointer-events: none;
+    }
+    .search-wrap input { padding-left: 38px; font-size: 15px; }
+    .cat-grid { display: flex; flex-direction: column; gap: 8px; }
+    .cat-card {
+      display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+      background-color: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 11px 12px; color: var(--text); font-family: inherit; cursor: pointer;
+      transition: transform .15s, border-color .2s, background .2s;
+      position: relative; overflow: hidden;
+    }
+    .cat-card:active { transform: scale(.985); border-color: rgba(45,212,191,.4); }
+    .cat-emoji {
+      width: 40px; height: 40px; border-radius: 12px; background: rgba(255,255,255,.05);
+      border: 1px solid var(--line); display: flex; align-items: center; justify-content: center;
+      font-size: 19px; flex: none;
+    }
+    .cat-body { flex: 1; min-width: 0; }
+    .cat-name { display: block; font-weight: 700; font-size: 14px; line-height: 1.25; }
+    .cat-desc { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+    .cat-meta { flex: none; display: flex; align-items: center; gap: 6px; }
+    .cat-pick {
+      font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 999px;
+      background: rgba(129,140,248,.15); color: #a5b4fc; border: 1px solid rgba(129,140,248,.3);
+      white-space: nowrap;
+    }
+    .cat-pick.full { background: rgba(251,191,36,.14); color: var(--amber); border-color: rgba(251,191,36,.3); }
+    .cat-arrow { color: var(--dim); font-size: 15px; }
+
+    /* ---------- Vote ---------- */
+    .demo-banner {
+      font-size: 11px; font-weight: 600; color: #fde68a; background: rgba(251,191,36,.1);
+      border: 1px solid rgba(251,191,36,.3); border-radius: 12px; padding: 8px 12px;
+      text-align: center; margin-bottom: 12px;
+    }
+    .locked {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 34px 22px; gap: 6px;
+    }
+    .lock-ic {
+      font-size: 34px; animation: floaty 3.5s ease-in-out infinite;
+      filter: drop-shadow(0 8px 18px rgba(129,140,248,.35));
+    }
+    .locked h3 { margin: 8px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; }
+    .locked p { margin: 0; color: var(--muted); font-size: 13px; max-width: 280px; }
+    .locked-pill {
+      margin-top: 8px; font-size: 10.5px; font-weight: 700; letter-spacing: .08em;
+      color: var(--indigo); background: rgba(129,140,248,.12);
+      border: 1px solid rgba(129,140,248,.3); border-radius: 999px; padding: 4px 12px;
+    }
+    .vote-list { display: flex; flex-direction: column; gap: 14px; }
+    .vote-card { padding: 14px; }
+    .vote-head { display: flex; align-items: center; gap: 9px; margin-bottom: 11px; }
+    .vote-emoji { font-size: 18px; }
+    .vote-head h3 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 15.5px; font-weight: 700; }
+    .vote-opt {
+      display: grid; grid-template-columns: 1fr auto; grid-template-areas: "name pct" "bar bar";
+      gap: 4px 8px; width: 100%; text-align: left;
+      background: rgba(255,255,255,.03); border: 1px solid var(--line);
+      border-radius: 12px; padding: 9px 11px 10px; color: var(--text);
+      font-family: inherit; cursor: pointer; margin-bottom: 7px;
+      transition: border-color .2s, background .2s, transform .12s, opacity .25s;
+    }
+    .vote-opt:last-child { margin-bottom: 0; }
+    .vote-opt:active { transform: scale(.99); }
+    .vote-opt:disabled { cursor: default; }
+    .vo-name { grid-area: name; font-size: 13px; font-weight: 600; word-break: break-word; }
+    .vo-pct { grid-area: pct; font-size: 11px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .vo-bar {
+      grid-area: bar; height: 6px; border-radius: 99px;
+      background: rgba(255,255,255,.07); overflow: hidden; display: block;
+    }
+    .vo-bar i {
+      display: block; height: 100%; width: 0; border-radius: 99px;
+      background: linear-gradient(90deg, #14b8a6, #818cf8);
+      transition: width .9s cubic-bezier(.2,.8,.2,1);
+    }
+    .vote-opt.voted {
+      border-color: rgba(45,212,191,.55); background: rgba(45,212,191,.08);
+      box-shadow: 0 0 0 1px rgba(45,212,191,.25), 0 6px 18px rgba(20,184,166,.15);
+    }
+    .vote-opt.voted .vo-bar i { background: linear-gradient(90deg, #2dd4bf, #5eead4); }
+    .vote-opt.voted .vo-name::after { content: " ✓"; color: var(--teal); font-weight: 800; }
+    .vote-opt.dim { opacity: .55; }
+    .vote-opt.dim:active { transform: none; }
+    .vote-embed {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 28px 20px; gap: 6px;
+    }
+    .ve-ic { font-size: 34px; animation: floaty 3.6s ease-in-out infinite; }
+    .vote-embed h3 { margin: 6px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; }
+    .vote-embed p { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+    .vote-embed .btn { width: 100%; }
+
+    /* ---------- Rules ---------- */
+    .steps { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+    .step { display: flex; gap: 12px; padding: 13px 14px; }
+    .step-num {
+      flex: none; width: 28px; height: 28px; border-radius: 10px;
+      background: linear-gradient(135deg, rgba(45,212,191,.25), rgba(129,140,248,.2));
+      border: 1px solid rgba(45,212,191,.35); display: flex; align-items: center;
+      justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+      font-size: 13px; color: #a7f3ea;
+    }
+    .step h3 { margin: 0 0 2px; font-size: 14px; font-family: 'Space Grotesk', sans-serif; }
+    .step p { margin: 0; font-size: 12.5px; color: var(--muted); }
+    .rules-card, .timeline-card { padding: 16px; margin-bottom: 14px; }
+    .rules-card h3, .timeline-card h3 {
+      margin: 0 0 10px; font-family: 'Space Grotesk', sans-serif; font-size: 16px;
+    }
+    .rules-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+    .rules-list li { display: flex; gap: 10px; font-size: 13px; color: var(--muted); }
+    .rnum {
+      flex: none; width: 20px; height: 20px; border-radius: 7px;
+      background: rgba(255,255,255,.06); border: 1px solid var(--line);
+      font-size: 10.5px; font-weight: 700; color: var(--text);
+      display: flex; align-items: center; justify-content: center; margin-top: 1px;
+    }
+    .tl { display: flex; flex-direction: column; }
+    .tl-item { position: relative; display: flex; gap: 12px; padding: 0 0 16px 0; }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-item::before {
+      content: ""; position: absolute; left: 5px; top: 14px; bottom: 0;
+      width: 1.5px; background: rgba(255,255,255,.1);
+    }
+    .tl-item:last-child::before { display: none; }
+    .tl-dot {
+      flex: none; width: 12px; height: 12px; border-radius: 50%;
+      background: #2a2f3a; border: 2px solid #3a4150; margin-top: 3px;
+      position: relative; z-index: 1;
+    }
+    .tl-item.active .tl-dot {
+      background: var(--teal); border-color: rgba(45,212,191,.4);
+      box-shadow: 0 0 0 4px rgba(45,212,191,.15), 0 0 14px rgba(45,212,191,.6);
+      animation: pulseDot 2s infinite;
+    }
+    .tl-item.done .tl-dot { background: var(--indigo); border-color: rgba(129,140,248,.4); }
+    .tl-item.active b { color: #a7f3ea; }
+    .tl-item b { font-size: 13px; display: block; }
+    .tl-item small { font-size: 11.5px; color: var(--dim); }
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(45,212,191,.16), 0 0 10px rgba(45,212,191,.5); }
+      50% { box-shadow: 0 0 0 6px rgba(45,212,191,.08), 0 0 16px rgba(45,212,191,.7); }
+    }
+    .tip {
+      position: relative; margin: 0 0 16px; padding: 14px 16px 14px 18px;
+      font-size: 13.5px; font-style: italic; color: var(--muted);
+      background: rgba(255,255,255,.03); border: 1px solid var(--line);
+      border-radius: 16px; overflow: hidden;
+    }
+    .tip::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+      background: linear-gradient(180deg, var(--teal), var(--indigo), var(--pink));
+    }
+    .signoff { text-align: right; font-size: 13px; color: var(--muted); padding: 2px 4px 8px; }
+    .signoff b { color: var(--text); font-family: 'Space Grotesk', sans-serif; }
+
+    /* ---------- Book ---------- */
+    .book-stage {
+      perspective: 1500px; perspective-origin: 50% 35%;
+      padding: 30px 12px 26px; display: flex; justify-content: center;
+    }
+    .book {
+      position: relative; width: min(240px, 62vw); aspect-ratio: 0.72;
+      transform-style: preserve-3d;
+      transform: rotateY(-16deg) rotateX(6deg);
+      transition: transform .9s cubic-bezier(.2,.85,.25,1);
+    }
+    .book.open { transform: translateX(38%) scale(.74) rotateY(-4deg) rotateX(3deg); }
+    .book-pages {
+      position: absolute; inset: 0; border-radius: 6px 14px 14px 6px;
+      background: linear-gradient(105deg, #232a38 0%, #1a202c 8%, #161b26 60%, #12161f 100%);
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: inset 14px 0 22px -12px rgba(0,0,0,.6), 0 26px 55px rgba(0,0,0,.55);
+      transform-style: preserve-3d;
+    }
+    .book-pages::after {
+      content: ""; position: absolute; top: 2px; bottom: 2px; right: 0; width: 5px;
+      background: repeating-linear-gradient(to bottom, rgba(255,255,255,.16) 0 1px, transparent 1px 4px);
+      border-radius: 0 12px 12px 0; opacity: .7; pointer-events: none;
+    }
+    .page {
+      position: absolute; inset: 0; padding: 20px 18px 16px;
+      display: flex; flex-direction: column;
+      transform-origin: left center;
+      transition: transform .34s cubic-bezier(.4,0,.2,1), opacity .3s ease;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      overflow: hidden; border-radius: 4px 12px 12px 4px;
+    }
+    .page-kicker { font-size: 9px; font-weight: 700; letter-spacing: .22em; color: var(--teal); margin-bottom: 6px; }
+    .page-title {
+      font-family: 'Space Grotesk', sans-serif; font-size: 23px; font-weight: 700;
+      letter-spacing: -.02em; line-height: 1.1; color: #fff;
+    }
+    .page-title em { font-style: normal; color: var(--amber); }
+    .page-rule {
+      width: 40px; height: 3px; border-radius: 3px;
+      background: linear-gradient(90deg, var(--teal), var(--indigo));
+      margin: 10px 0 12px;
+    }
+    .page-body { flex: 1; display: flex; flex-direction: column; }
+    .page-lead {
+      font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 6px;
+    }
+    .page-text { font-size: 12px; color: var(--muted); line-height: 1.5; margin: 0 0 12px; }
+    .page-stats { display: flex; gap: 8px; margin-top: auto; }
+    .page-stats > div {
+      flex: 1; text-align: center; background: rgba(255,255,255,.04);
+      border: 1px solid var(--line); border-radius: 10px; padding: 8px 4px;
+    }
+    .page-stats b { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 16px; color: #fff; }
+    .page-stats small { font-size: 8.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+    .page-foot {
+      margin-top: auto; font-size: 9px; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--dim); text-align: center; padding-top: 10px;
+    }
+    .skeleton-lines { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 12px; }
+    .skeleton-lines i {
+      height: 10px; border-radius: 6px;
+      background: linear-gradient(90deg, rgba(255,255,255,.06), rgba(255,255,255,.16), rgba(255,255,255,.06));
+      background-size: 200% 100%;
+      animation: skel 1.6s linear infinite;
+    }
+    .skeleton-lines i:nth-child(1) { width: 92%; }
+    .skeleton-lines i:nth-child(2) { width: 78%; }
+    .skeleton-lines i:nth-child(3) { width: 85%; }
+    .skeleton-lines i:nth-child(4) { width: 60%; }
+    @keyframes skel { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+    .winner-list { flex: 1; display: flex; flex-direction: column; gap: 10px; margin-top: 4px; overflow: hidden; }
+    .winner-row {
+      background: rgba(255,255,255,.04); border: 1px solid var(--line);
+      border-radius: 12px; padding: 9px 10px;
+    }
+    .w-cat {
+      font-size: 8.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--teal); margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .w-name {
+      font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700;
+      color: #fff; line-height: 1.2; word-break: break-word;
+    }
+    .w-note { font-size: 10px; font-style: italic; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+    .page-sign { margin-top: 14px; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+    .page-sign b { color: var(--text); font-family: 'Space Grotesk', sans-serif; }
+
+    .book-cover {
+      position: absolute; inset: 0; transform-origin: left center;
+      transform-style: preserve-3d; cursor: pointer;
+      transition: transform 1s cubic-bezier(.25,.9,.3,1);
+      border-radius: 6px 14px 14px 6px;
+      transform: translateZ(1.5px);
+    }
+    .book.open .book-cover { transform: rotateY(-158deg); }
+    .cover-face {
+      position: absolute; inset: 0; border-radius: 6px 14px 14px 6px;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden;
+    }
+    .cover-front {
+      background: linear-gradient(145deg, #115e59 0%, #0f766e 30%, #1e1b4b 100%);
+      border: 1px solid rgba(255,255,255,.2);
+      box-shadow: 0 26px 55px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.05);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cover-front::before {
+      content: ""; position: absolute; inset: 0;
+      background:
+        radial-gradient(90% 60% at 70% 15%, rgba(45,212,191,.35), transparent 60%),
+        radial-gradient(70% 50% at 20% 90%, rgba(129,140,248,.3), transparent 65%);
+    }
+    .cover-front::after {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 16px;
+      background: linear-gradient(90deg, rgba(0,0,0,.5), rgba(0,0,0,0));
+    }
+    .cover-frame {
+      position: relative; z-index: 1; text-align: center; padding: 20px 14px;
+      border: 1.5px solid rgba(255,255,255,.35); border-radius: 6px;
+      width: calc(100% - 30px); height: calc(100% - 30px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    }
+    .cover-star {
+      color: var(--amber); font-size: 16px;
+      text-shadow: 0 0 14px rgba(251,191,36,.8);
+      animation: twinkle 2.4s ease-in-out infinite;
+    }
+    .cover-small { font-size: 9.5px; letter-spacing: .3em; color: rgba(255,255,255,.75); font-weight: 700; }
+    .cover-big {
+      font-family: 'Space Grotesk', sans-serif; font-size: clamp(24px, 7.5vw, 32px);
+      font-weight: 700; letter-spacing: .06em; color: #fff;
+      text-shadow: 0 3px 14px rgba(0,0,0,.4);
+    }
+    .cover-year {
+      font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700;
+      color: var(--amber); letter-spacing: .1em;
+      text-shadow: 0 0 24px rgba(251,191,36,.45);
+    }
+    .cover-line { width: 44px; height: 2px; background: rgba(255,255,255,.5); border-radius: 2px; margin: 3px 0; }
+    .cover-foot {
+      font-size: 10px; letter-spacing: .2em; text-transform: uppercase;
+      color: rgba(255,255,255,.8); font-weight: 600;
+    }
+    .cover-tap {
+      font-size: 8.5px; letter-spacing: .14em; text-transform: uppercase;
+      color: rgba(255,255,255,.75); margin-top: 6px;
+      animation: hintPulse 2.2s ease-in-out infinite;
+    }
+    .cover-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(160deg, #10141d, #0a0d14);
+      border: 1px solid rgba(255,255,255,.1);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 18px 26px 50px rgba(0,0,0,.35);
+    }
+    .cover-back-inner { text-align: center; padding: 22px; opacity: .75; }
+    .cb-logo { font-size: 22px; }
+    .cover-back-inner p {
+      font-size: 9.5px; letter-spacing: .18em; color: var(--dim);
+      text-transform: uppercase; margin-top: 8px;
+    }
+    .book-controls {
+      display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 2px;
+    }
+    .icon-pill {
+      width: 42px; height: 36px; border-radius: 12px;
+      background: rgba(255,255,255,.05); border: 1px solid var(--line-strong);
+      color: var(--text); font-size: 15px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; transition: .2s;
+    }
+    .icon-pill:active { transform: scale(.92); background: rgba(45,212,191,.15); border-color: rgba(45,212,191,.4); }
+    .icon-pill:disabled { opacity: .35; pointer-events: none; }
+    #bookPageNum {
+      font-size: 12px; font-weight: 600; color: var(--muted);
+      font-variant-numeric: tabular-nums; min-width: 44px; text-align: center;
+    }
+    .book-hint {
+      text-align: center; font-size: 11.5px; color: var(--dim);
+      margin: 14px 0 0; animation: hintPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes hintPulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+
+    /* ---------- Footer ---------- */
+    .site-foot {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      text-align: center; font-size: 10.5px; color: var(--dim);
+      padding: 22px 0 8px; letter-spacing: .02em;
+    }
+
+    /* ---------- Bottom nav ---------- */
+    .bottom-nav {
+      position: fixed; left: 50%; transform: translateX(-50%);
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      width: min(480px, calc(100% - 24px));
+      display: flex; align-items: stretch; padding: 6px;
+      background: rgba(17,20,27,.82);
+      backdrop-filter: blur(18px) saturate(1.4);
+      -webkit-backdrop-filter: blur(18px) saturate(1.4);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 22px;
+      box-shadow: 0 18px 40px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);
+      z-index: 40;
+    }
+    .nav-indicator {
+      position: absolute; top: 6px; bottom: 6px; left: 6px;
+      width: calc((100% - 12px) / 5);
+      border-radius: 16px;
+      background: linear-gradient(160deg, rgba(45,212,191,.22), rgba(129,140,248,.14));
+      border: 1px solid rgba(45,212,191,.35);
+      box-shadow: 0 0 22px rgba(45,212,191,.18), inset 0 1px 0 rgba(255,255,255,.12);
+      transition: transform .38s cubic-bezier(.3,1.3,.4,1);
+      transform: translateX(calc(var(--idx, 0) * 100%));
+      pointer-events: none;
+    }
+    .nav-btn {
+      position: relative; z-index: 1; flex: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      padding: 8px 2px 7px; background: none; border: none; color: var(--dim);
+      font-family: inherit; font-size: 9.5px; font-weight: 600; letter-spacing: .04em;
+      cursor: pointer; transition: color .25s; border-radius: 16px;
+    }
+    .nav-btn svg {
+      width: 20px; height: 20px; stroke: currentColor; fill: none;
+      stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+      transition: transform .25s;
+    }
+    .nav-btn.active { color: #eafffb; }
+    .nav-btn.active svg {
+      transform: translateY(-1px) scale(1.08);
+      filter: drop-shadow(0 0 8px rgba(45,212,191,.6));
+      animation: navPop .35s ease;
+    }
+    @keyframes navPop {
+      0% { transform: scale(.9); }
+      55% { transform: scale(1.18) translateY(-2px); }
+      100% { transform: scale(1.08) translateY(-1px); }
+    }
+    .nav-dot {
+      position: absolute; top: 7px; right: calc(50% - 16px);
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--amber); box-shadow: 0 0 8px var(--amber);
+      display: none; animation: pulseDot 1.6s infinite;
+    }
+    .nav-dot.show { display: block; }
+
+    /* ---------- Toast ---------- */
+    .toast {
+      position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+      background: rgba(18,22,30,.95); border: 1px solid rgba(45,212,191,.4);
+      color: #eafffb; padding: 10px 16px; border-radius: 14px;
+      font-size: 12.5px; font-weight: 600;
+      box-shadow: 0 14px 34px rgba(0,0,0,.5);
+      z-index: 60; max-width: 84vw; text-align: center;
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      transition: transform .35s cubic-bezier(.2,.9,.3,1.2), opacity .3s;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .toast.warn { border-color: rgba(251,191,36,.5); color: #fde68a; }
+    .toast.info { border-color: rgba(129,140,248,.5); color: #c7d2fe; }
+
+    #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 55; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+  </div>
+
+  <main class="app">
+
+    <!-- ============ NOMINATE ============ -->
+    <section id="view-nominate" class="view active">
+      <header class="hero">
+        <div class="hero-art" aria-hidden="true">
+          <span class="spark s1">✦</span>
+          <span class="spark s2">✦</span>
+          <span class="spark s3">✦</span>
+          <span class="spark s4">✦</span>
+          <span class="float-page fp1"></span>
+          <span class="float-page fp2"></span>
+          <span class="float-page fp3"></span>
+          <svg class="hero-book" viewBox="0 0 120 104" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="pgL" x1="10" y1="20" x2="55" y2="90" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#2dd4bf"/><stop offset="1" stop-color="#0f766e"/>
+              </linearGradient>
+              <linearGradient id="pgR" x1="65" y1="20" x2="110" y2="90" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#a5b4fc"/><stop offset="1" stop-color="#4f46e5"/>
+              </linearGradient>
+            </defs>
+            <path d="M60 28 C48 18 32 16 16 20 L16 80 C32 76 48 78 60 88 Z" fill="url(#pgL)" opacity="0.95"/>
+            <path d="M60 28 C72 18 88 16 104 20 L104 80 C88 76 72 78 60 88 Z" fill="url(#pgR)" opacity="0.95"/>
+            <path d="M84 17 L92 17 L92 40 L88 36 L84 40 Z" fill="#f472b6" opacity="0.9"/>
+            <path d="M26 34 C36 32 46 34 54 39" stroke="rgba(255,255,255,.55)" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M26 46 C36 44 46 46 54 51" stroke="rgba(255,255,255,.38)" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M26 58 C36 56 46 58 54 63" stroke="rgba(255,255,255,.26)" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M66 39 C74 34 84 32 94 34" stroke="rgba(255,255,255,.55)" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M66 51 C74 46 84 44 94 46" stroke="rgba(255,255,255,.38)" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M66 63 C74 58 84 56 94 58" stroke="rgba(255,255,255,.26)" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M60 28 L60 88" stroke="#0b0d12" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="eyebrow">📖 Atsu Community</div>
+        <h1 class="hero-title">Atsu User<br /><span class="grad">Yearbook 2026</span></h1>
+        <p class="hero-sub">From old-gen repfarmers to new-gen slop posters — let's celebrate what makes Atsu… Atsu.</p>
+        <div class="credits">Idea by <b>@QUINSTER</b> · Hosted by <b>Angel &amp; the gang</b></div>
+
+        <div class="countdown-wrap" id="countdownWrap">
+          <div class="countdown-label" id="cdLabel">Nominations close in</div>
+          <div class="countdown" id="cdCountdown">
+            <div class="cd-box"><span id="cdD">00</span><small>days</small></div>
+            <div class="cd-box"><span id="cdH">00</span><small>hours</small></div>
+            <div class="cd-box"><span id="cdM">00</span><small>mins</small></div>
+            <div class="cd-box"><span id="cdS">00</span><small>secs</small></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="section-head">
+        <h2>Make a nomination</h2>
+        <p>Max 2 per category. Hype up your fellow Atsumarians!</p>
+      </div>
+
+      <form id="nomForm" class="card form-card" novalidate>
+        <div class="field">
+          <label for="category">Category</label>
+          <div class="select-wrap">
+            <select id="category" required></select>
+            <span class="chev">▾</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="nominee">Username or Club / Group name</label>
+          <input id="nominee" type="text" placeholder="@username or Club name" autocomplete="off" required />
+        </div>
+
+        <div class="field">
+          <label for="reason">One-line reason why <span class="count" id="reasonCount">0/140</span></label>
+          <input id="reason" type="text" maxlength="140" placeholder="Made the year fun because…" autocomplete="off" required />
+        </div>
+
+        <div class="field">
+          <label for="nominator">Your username <span class="opt">optional</span></label>
+          <input id="nominator" type="text" placeholder="So we can give you credit" autocomplete="off" />
+        </div>
+
+        <div class="ticket" id="ticket" aria-live="polite">
+          <div class="ticket-top">
+            <span class="ticket-label">NOMINATION TICKET</span>
+            <span class="ticket-cat" id="ticketCat">Category</span>
+          </div>
+          <div class="ticket-name" id="ticketName">@nominee</div>
+          <div class="ticket-reason" id="ticketReason">"Your one-line reason will appear here…"</div>
+          <div class="ticket-foot">
+            <span id="ticketBy">— by you</span>
+            <span class="ticket-spark">✦</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn primary" id="submitBtn">
+          <span>Submit nomination</span>
+        </button>
+        <button type="button" class="btn ghost" id="copyBtn">
+          📋 Copy formatted reply for Atsu
+        </button>
+      </form>
+
+      <div class="card your-noms">
+        <div class="yn-head">
+          <h3>Your nominations</h3>
+          <span class="pill" id="nomCountPill">0</span>
+        </div>
+        <ul id="myNoms" class="nom-list"></ul>
+      </div>
+    </section>
+
+    <!-- ============ CATEGORIES ============ -->
+    <section id="view-categories" class="view">
+      <div class="section-head">
+        <h2>19 categories</h2>
+        <p>Tap any category to nominate someone for it.</p>
+      </div>
+
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M21 21l-4.3-4.3"></path>
+        </svg>
+        <input id="catSearch" type="text" placeholder="Search categories…" autocomplete="off" />
+      </div>
+
+      <div id="catGrid" class="cat-grid"></div>
+      <div id="catEmpty" class="empty-note hidden">No categories match that search.</div>
+    </section>
+
+    <!-- ============ VOTE ============ -->
+    <section id="view-vote" class="view">
+      <div class="section-head">
+        <h2>Community vote</h2>
+        <p>Top nominations + host picks go head-to-head. Voting runs Dec 26–31.</p>
+      </div>
+
+      <div id="demoBanner" class="demo-banner hidden">✨ Demo preview — sample finalists &amp; votes</div>
+
+      <div id="voteLocked" class="locked card hidden">
+        <div class="lock-ic" id="voteLockIcon">🔒</div>
+        <h3 id="voteLockedTitle">Voting opens December 26</h3>
+        <p id="voteLockedText">Top nominations become finalists. The poll runs Dec 26–31.</p>
+        <div class="locked-pill">DEC 26 – 31</div>
+      </div>
+
+      <div id="voteList" class="vote-list hidden"></div>
+
+      <div id="voteEmbed" class="vote-embed card hidden">
+        <div class="ve-ic">🗳️</div>
+        <h3>Community poll is live</h3>
+        <p>Voting runs through December 31. Tap below to cast your votes.</p>
+        <a id="voteEmbedLink" href="#" target="_blank" rel="noopener" class="btn primary">Open the voting poll ↗</a>
+      </div>
+    </section>
+
+    <!-- ============ RULES ============ -->
+    <section id="view-rules" class="view">
+      <div class="section-head">
+        <h2>How it works</h2>
+        <p>Now let's flip through the pages and put together the official Atsumaru 2026 Yearbook!</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step card stagger-item" style="--i:0">
+          <span class="step-num">1</span>
+          <div>
+            <h3>Nominate</h3>
+            <p>Pick a username (or club/group), a category, and a one-line reason why.</p>
+          </div>
+        </li>
+        <li class="step card stagger-item" style="--i:1">
+          <span class="step-num">2</span>
+          <div>
+            <h3>Vote</h3>
+            <p>The most nominated entries and a few host picks go into a community poll.</p>
+          </div>
+        </li>
+        <li class="step card stagger-item" style="--i:2">
+          <span class="step-num">3</span>
+          <div>
+            <h3>Results</h3>
+            <p>Winners are announced in the final Yearbook post, along with honorable mentions.</p>
+          </div>
+        </li>
+        <li class="step card stagger-item" style="--i:3">
+          <span class="step-num">4</span>
+          <div>
+            <h3>Yearbook</h3>
+            <p>Yes — an actual graduation-style yearbook, not just text in a post.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="card rules-card">
+        <h3>Rules</h3>
+        <ul class="rules-list">
+          <li><span class="rnum">1</span><span>Max <b>2 users/groups per category</b> (skip any you like).</span></li>
+          <li><span class="rnum">2</span><span>Self-nominations allowed — but hype up your fellow Atsumarians instead!</span></li>
+          <li><span class="rnum">3</span><span>Include the username/group name and a one-line reason.</span></li>
+          <li><span class="rnum">4</span><span>Keep it fun and respectful. Celebrate the community — don't roast too hard.</span></li>
+        </ul>
+      </div>
+
+      <div class="card timeline-card">
+        <h3>Timeline</h3>
+        <div class="tl">
+          <div class="tl-item" data-phase="nominations">
+            <span class="tl-dot"></span>
+            <div><b>Nominations</b><small>End on December 26</small></div>
+          </div>
+          <div class="tl-item" data-phase="voting">
+            <span class="tl-dot"></span>
+            <div><b>Voting</b><small>December 26 – 31</small></div>
+          </div>
+          <div class="tl-item" data-phase="results">
+            <span class="tl-dot"></span>
+            <div><b>Winners</b><small>Announced the first week of January</small></div>
+          </div>
+        </div>
+      </div>
+
+      <blockquote class="tip">
+        Nominate the users and clubs that actually made your year on the site more fun, not just the ones you see the most.
+      </blockquote>
+
+      <div class="signoff">Sincerely,<br /><b>Angel and the gang</b></div>
+    </section>
+
+    <!-- ============ BOOK ============ -->
+    <section id="view-book" class="view">
+      <div class="section-head">
+        <h2>The Yearbook</h2>
+        <p>An actual graduation-style yearbook. Tap to open it.</p>
+      </div>
+
+      <div class="book-stage">
+        <div class="book" id="book">
+          <div class="book-pages">
+            <div class="page" id="bookPage"></div>
+          </div>
+          <div class="book-cover" id="bookCover">
+            <div class="cover-face cover-front">
+              <div class="cover-frame">
+                <div class="cover-star">✦</div>
+                <div class="cover-small">ATSU COMMUNITY</div>
+                <div class="cover-big">YEARBOOK</div>
+                <div class="cover-year">2026</div>
+                <div class="cover-line"></div>
+                <div class="cover-foot">Class of 2026</div>
+                <div class="cover-tap">Tap to open ✨</div>
+              </div>
+            </div>
+            <div class="cover-face cover-back">
+              <div class="cover-back-inner">
+                <div class="cb-logo">📖</div>
+                <p>Property of the Atsu Community</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-controls hidden" id="bookControls">
+        <button type="button" class="icon-pill" id="bookPrev" aria-label="Previous page">←</button>
+        <span id="bookPageNum">1 / 2</span>
+        <button type="button" class="icon-pill" id="bookNext" aria-label="Next page">→</button>
+      </div>
+
+      <p class="book-hint" id="bookHint">Tap the book to open it ✨</p>
+    </section>
+
+    <footer class="site-foot">
+      <span>📖 Atsu User Yearbook 2026</span>
+      <span>Idea: @QUINSTER · Hosted by Angel &amp; the gang</span>
+    </footer>
+  </main>
+
+  <!-- ============ BOTTOM NAV ============ -->
+  <nav class="bottom-nav" aria-label="Primary">
+    <div class="nav-indicator" id="navIndicator"></div>
+
+    <button type="button" class="nav-btn active" data-tab="nominate" aria-label="Nominate">
+      <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      <span>Nominate</span>
+    </button>
+
+    <button type="button" class="nav-btn" data-tab="categories" aria-label="Categories">
+      <svg viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+        <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+      </svg>
+      <span>Categories</span>
+    </button>
+
+    <button type="button" class="nav-btn" data-tab="vote" aria-label="Vote">
+      <span class="nav-dot" id="voteDot"></span>
+      <svg viewBox="0 0 24 24">
+        <path d="M9 11l3 3L22 4"/>
+        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+      </svg>
+      <span>Vote</span>
+    </button>
+
+    <button type="button" class="nav-btn" data-tab="rules" aria-label="Rules">
+      <svg viewBox="0 0 24 24">
+        <path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/>
+        <circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/>
+      </svg>
+      <span>Rules</span>
+    </button>
+
+    <button type="button" class="nav-btn" data-tab="book" aria-label="Yearbook">
+      <svg viewBox="0 0 24 24">
+        <path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/>
+        <path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>
+      </svg>
+      <span>Book</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <canvas id="fx"></canvas>
+
+  <script>
+    /* =========================================================
+       CONFIG — edit these to connect your backend / yearbook
+       ========================================================= */
+    const CONFIG = {
+      // Optional: collect nominations remotely.
+      // Formspree: "https://formspree.io/f/xxxxxxx" (uses application/json)
+      // Google Apps Script web app URL (uses text/plain to avoid CORS preflight)
+      FORM_ENDPOINT: "",
+
+      // Optional: external poll URL (Tally, StrawPoll, Google Form…)
+      VOTE_URL: "",
+
+      // Optional: finalists for the built-in voting UI
+      // Format: [{ category: "Most NPC", options: [{ name: "@user", votes: 0 }, ...] }]
+      FINALISTS: [],
+
+      // Optional: winners for the Yearbook pages
+      // Format: [{ category: "Most NPC", name: "@user", note: "One-liner" }]
+      WINNERS: []
+    };
+
+    // Yearbook 2026 timeline (local time)
+    const YEAR = 2026;
+    const NOM_END = new Date(YEAR, 11, 26, 23, 59, 59);
+    const VOTE_END = new Date(YEAR, 11, 31, 23, 59, 59);
+
+    const CATEGORIES = [
+      { name: "Most NPC", emoji: "🫥", desc: "Blends into the background… yet is somehow always there." },
+      { name: "Best Comment / Commentor", emoji: "💬", desc: "Drops absolute bangers in the replies." },
+      { name: "Most Charitable Person (giveaways)", emoji: "🎁", desc: "Gives more than they take. Community Santa." },
+      { name: "Nicest Member / Golden Retriever Energy", emoji: "🐕", desc: "Pure sunshine. Would share their last rep." },
+      { name: "Teacher's Pet (Mod)", emoji: "🍎", desc: "Besties with the mods. Probably has a hall pass." },
+      { name: "Most Likely to Be the Main Character / Survive an Isekai", emoji: "⚔️", desc: "Plot armor thicker than the site's terms." },
+      { name: "Most Likely to Be the Villain / Villainess", emoji: "😈", desc: "Chaotic energy. The final boss of the reply section." },
+      { name: "Gooner Supreme", emoji: "🌶️", desc: "No comment. (Respectfully.)" },
+      { name: "Most Artistic / Creative", emoji: "🎨", desc: "Turns posts into art. Built different." },
+      { name: "Class Clown", emoji: "🤡", desc: "Here for a good time and a laugh." },
+      { name: "Best Siblings", emoji: "👯", desc: "Sibling duo(s) that run the site together." },
+      { name: 'Always Online ("Does This Person Sleep?")', emoji: "🕒", desc: "3AM? Online. 4AM? Still online." },
+      { name: "Best Duo", emoji: "🤝", desc: "Two accounts, one brain cell. Iconic." },
+      { name: "Best Couple", emoji: "💞", desc: "The community's favorite ship." },
+      { name: "Best Dressed (Best Profile/Aesthetic)", emoji: "✨", desc: "Profile looks like a museum piece." },
+      { name: "Bookworm Supreme", emoji: "📚", desc: "Ask them anything niche and they'll answer." },
+      { name: "Best Reviewer / Critic", emoji: "📝", desc: "Reads everything, reviews it better." },
+      { name: "Best Club / Group", emoji: "🏛️", desc: "The club that made the site more fun." },
+      { name: "Best Niche Club", emoji: "🧩", desc: "Small, weird, and deeply beloved." }
+    ];
+
+    const DEMO_FINALISTS = [
+      {
+        category: "Most NPC",
+        options: [
+          { name: "@background_character", votes: 24 },
+          { name: "@silent_lurker", votes: 17 },
+          { name: "@npc_prime", votes: 31 }
+        ]
+      },
+      {
+        category: "Best Comment / Commentor",
+        options: [
+          { name: "@reply_goblin", votes: 28 },
+          { name: "@one_liner_king", votes: 22 },
+          { name: "@thread_reviver", votes: 19 }
+        ]
+      },
+      {
+        category: 'Always Online ("Does This Person Sleep?")',
+        options: [
+          { name: "@3am_regular", votes: 35 },
+          { name: "@never_offline", votes: 26 },
+          { name: "@night_shift", votes: 12 }
+        ]
+      },
+      {
+        category: "Best Duo",
+        options: [
+          { name: "@salt_and_pepper", votes: 21 },
+          { name: "@ping_and_pong", votes: 18 },
+          { name: "@bread_and_butter", votes: 27 }
+        ]
+      }
+    ];
+
+    /* =========================================================
+       Utilities
+       ========================================================= */
+    const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const $ = (id) => document.getElementById(id);
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, (m) => (
+        { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]
+      ));
+    }
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveJSON(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+    }
+
+    function getCatEmoji(name) {
+      const found = CATEGORIES.find((c) => c.name === name);
+      return found ? found.emoji : '🏆';
+    }
+
+    /* =========================================================
+       Toast
+       ========================================================= */
+    let toastTimer = null;
+    function toast(msg, type) {
+      const t = $('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.className = 'toast show ' + (type || 'ok');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    /* =========================================================
+       Confetti canvas
+       ========================================================= */
+    const fxCanvas = $('fx');
+    const fxCtx = fxCanvas.getContext('2d');
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let particles = [];
+    let fxRaf = null;
+    const FX_COLORS = ['#2dd4bf', '#818cf8', '#f472b6', '#fbbf24', '#eef1f6'];
+
+    function resizeFx() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      fxCanvas.width = Math.floor(window.innerWidth * dpr);
+      fxCanvas.height = Math.floor(window.innerHeight * dpr);
+      fxCanvas.style.width = window.innerWidth + 'px';
+      fxCanvas.style.height = window.innerHeight + 'px';
+    }
+    resizeFx();
+    window.addEventListener('resize', resizeFx);
+
+    function burst(x, y, count) {
+      if (REDUCED) return;
+      count = count || 70;
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 2 + Math.random() * 7;
+        particles.push({
+          x: x, y: y,
+          vx: Math.cos(angle) * speed * (0.6 + Math.random()),
+          vy: Math.sin(angle) * speed - (3 + Math.random() * 3),
+          g: 0.12 + Math.random() * 0.1,
+          w: 4 + Math.random() * 5,
+          h: 3 + Math.random() * 5,
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.3,
+          life: 1,
+          decay: 0.008 + Math.random() * 0.008,
+          color: FX_COLORS[Math.floor(Math.random() * FX_COLORS.length)],
+          round: Math.random() > 0.5
+        });
+      }
+      if (!fxRaf) fxRaf = requestAnimationFrame(loopFx);
+    }
+
+    function loopFx() {
+      fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      particles = particles.filter((p) => p.life > 0);
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.vy += p.g;
+        p.vx *= 0.99;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vr;
+        p.life -= p.decay;
+
+        fxCtx.save();
+        fxCtx.globalAlpha = Math.max(p.life, 0);
+        fxCtx.translate(p.x, p.y);
+        fxCtx.rotate(p.rot);
+        fxCtx.fillStyle = p.color;
+        if (p.round) {
+          fxCtx.beginPath();
+          fxCtx.arc(0, 0, p.w / 2, 0, Math.PI * 2);
+          fxCtx.fill();
+        } else {
+          fxCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        }
+        fxCtx.restore();
+      }
+
+      if (particles.length) {
+        fxRaf = requestAnimationFrame(loopFx);
+      } else {
+        fxRaf = null;
+        fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      }
+    }
+
+    /* =========================================================
+       Phase + Countdown
+       ========================================================= */
+    function getPhase() {
+      const now = new Date();
+      if (now < NOM_END) return 'nominations';
+      if (now < VOTE_END) return 'voting';
+      return 'results';
+    }
+
+    let cdInitialized = false;
+    let lastPhase = null;
+
+    function setCd(id, val) {
+      const el = $(id);
+      if (!el) return;
+      if (el.textContent !== val) {
+        el.textContent = val;
+        if (cdInitialized) {
+          const box = el.closest('.cd-box');
+          if (box) {
+            box.classList.remove('pop');
+            void box.offsetWidth;
+            box.classList.add('pop');
+          }
+        }
+      }
+    }
+
+    function tickCountdown() {
+      const phase = getPhase();
+      if (phase !== lastPhase) {
+        lastPhase = phase;
+        updatePhaseUI(phase);
+        if (currentTab === 'vote') renderVote();
+      }
+
+      const cdWrap = $('countdownWrap');
+      if (!cdWrap) return;
+      const label = $('cdLabel');
+      const cd = $('cdCountdown');
+
+      if (phase === 'results') {
+        label.textContent = 'Winners announced — check the Yearbook 🎉';
+        cd.style.display = 'none';
+        cdInitialized = true;
+        return;
+      }
+
+      cd.style.display = '';
+      const target = phase === 'nominations' ? NOM_END : VOTE_END;
+      label.textContent = phase === 'nominations' ? 'Nominations close in' : 'Voting closes in';
+
+      const diff = Math.max(0, target.getTime() - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+
+      setCd('cdD', String(d).padStart(2, '0'));
+      setCd('cdH', String(h).padStart(2, '0'));
+      setCd('cdM', String(m).padStart(2, '0'));
+      setCd('cdS', String(s).padStart(2, '0'));
+      cdInitialized = true;
+    }
+
+    function updatePhaseUI(phase) {
+      const order = { nominations: 0, voting: 1, results: 2 };
+      document.querySelectorAll('.tl-item').forEach((el) => {
+        const p = el.dataset.phase;
+        el.classList.toggle('active', p === phase);
+        el.classList.toggle('done', order[p] < order[phase]);
+      });
+      const dot = $('voteDot');
+      if (dot) dot.classList.toggle('show', phase === 'voting');
+    }
+
+    /* =========================================================
+       Tabs / Bottom Nav
+       ========================================================= */
+    const TABS = ['nominate', 'categories', 'vote', 'rules', 'book'];
+    let currentTab = 'nominate';
+
+    function switchTab(tab, skipScroll) {
+      if (!TABS.includes(tab)) return;
+      currentTab = tab;
+
+      TABS.forEach((t) => {
+        const view = $('view-' + t);
+        const btn = document.querySelector('.nav-btn[data-tab="' + t + '"]');
+        if (view) view.classList.toggle('active', t === tab);
+        if (btn) btn.classList.toggle('active', t === tab);
+      });
+
+      const idx = TABS.indexOf(tab);
+      const indicator = $('navIndicator');
+      if (indicator) indicator.style.setProperty('--idx', idx);
+
+      const view = $('view-' + tab);
+      if (view) {
+        view.classList.remove('stagger');
+        void view.offsetWidth;
+        view.classList.add('stagger');
+      }
+
+      if (tab === 'categories') updateCatBadges();
+      if (tab === 'vote') renderVote();
+      if (tab === 'book') {
+        buildBookPages();
+        renderBookPage();
+        updateBookControls();
+      }
+
+      if (!skipScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.nav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    /* =========================================================
+       Nominations
+       ========================================================= */
+    const NOM_KEY = 'atsu_yb_2026_noms';
+    let nominations = loadJSON(NOM_KEY, []);
+    if (!Array.isArray(nominations)) nominations = [];
+
+    function saveNoms() { saveJSON(NOM_KEY, nominations); }
+
+    const categoryEl = $('category');
+    const nomineeEl = $('nominee');
+    const reasonEl = $('reason');
+    const nominatorEl = $('nominator');
+    const reasonCountEl = $('reasonCount');
+    const ticketEl = $('ticket');
+
+    function buildCategorySelect() {
+      categoryEl.innerHTML = '';
+      const placeholder = document.createElement('option');
+      placeholder.value = '';
+      placeholder.textContent = 'Select a category…';
+      categoryEl.appendChild(placeholder);
+      CATEGORIES.forEach((c) => {
+        const o = document.createElement('option');
+        o.value = c.name;
+        o.textContent = c.name;
+        categoryEl.appendChild(o);
+      });
+    }
+
+    function updateTicket(animate) {
+      const cat = categoryEl.value;
+      const name = nomineeEl.value.trim();
+      const reason = reasonEl.value.trim();
+      const by = nominatorEl.value.trim();
+
+      $('ticketCat').textContent = cat || 'Category';
+      $('ticketName').textContent = name || '@nominee';
+      $('ticketReason').textContent = reason ? '"' + reason + '"' : '"Your one-line reason will appear here…"';
+      $('ticketBy').textContent = by ? '— by ' + by : '— by you';
+
+      if (animate) {
+        ticketEl.classList.remove('bump');
+        void ticketEl.offsetWidth;
+        ticketEl.classList.add('bump');
+      }
+    }
+
+    function updateReasonCount() {
+      const len = reasonEl.value.length;
+      reasonCountEl.textContent = len + '/140';
+      reasonCountEl.classList.toggle('near', len >= 120 && len < 140);
+      reasonCountEl.classList.toggle('max', len >= 140);
+    }
+
+    categoryEl.addEventListener('change', () => updateTicket(true));
+    nomineeEl.addEventListener('input', () => updateTicket(false));
+    reasonEl.addEventListener('input', () => {
+      updateReasonCount();
+      updateTicket(false);
+    });
+    nominatorEl.addEventListener('input', () => updateTicket(false));
+
+    function selectCategory(cat) {
+      categoryEl.value = cat;
+      updateTicket(true);
+    }
+
+    function renderMyNoms() {
+      const ul = $('myNoms');
+      const pill = $('nomCountPill');
+      if (!ul || !pill) return;
+      pill.textContent = nominations.length;
+
+      if (!nominations.length) {
+        ul.innerHTML = '<li class="empty-note">No nominations yet. Be the first to hype someone!</li>';
+        return;
+      }
+
+      ul.innerHTML = nominations.map((n) => (
+        '<li class="nom-item" data-id="' + esc(n.id) + '">' +
+          '<div class="ni-body">' +
+            '<div class="nom-cat">' + esc(n.category) + '</div>' +
+            '<div class="nom-name">' + esc(n.nominee) + '</div>' +
+            '<div class="nom-reason">"' + esc(n.reason) + '"</div>' +
+          '</div>' +
+          '<button type="button" class="icon-btn" data-remove="' + esc(n.id) + '" aria-label="Remove nomination">✕</button>' +
+        '</li>'
+      )).join('');
+
+      ul.querySelectorAll('[data-remove]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.remove;
+          const li = btn.closest('.nom-item');
+          if (li) li.classList.add('removing');
+          setTimeout(() => {
+            nominations = nominations.filter((n) => String(n.id) !== String(id));
+            saveNoms();
+            renderMyNoms();
+            updateCatBadges();
+          }, 260);
+        });
+      });
+    }
+
+    async function sendToBackend(entry) {
+      if (!CONFIG.FORM_ENDPOINT) return;
+      try {
+        const isFormspree = CONFIG.FORM_ENDPOINT.indexOf('formspree') !== -1;
+        const res = await fetch(CONFIG.FORM_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': isFormspree ? 'application/json' : 'text/plain;charset=utf-8'
+          },
+          body: JSON.stringify(entry)
+        });
+        if (!res.ok) throw new Error('Bad response ' + res.status);
+      } catch (err) {
+        console.warn('Backend sync failed (nomination saved locally):', err);
+      }
+    }
+
+    $('nomForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const cat = categoryEl.value;
+      const nominee = nomineeEl.value.trim();
+      const reason = reasonEl.value.trim();
+      const nominator = nominatorEl.value.trim();
+
+      if (!cat || !nominee || !reason) {
+        const form = $('nomForm');
+        form.classList.remove('shake');
+        void form.offsetWidth;
+        form.classList.add('shake');
+        if (!cat) categoryEl.focus();
+        else if (!nominee) nomineeEl.focus();
+        else reasonEl.focus();
+        toast('Please fill in category, nominee, and reason.', 'warn');
+        return;
+      }
+
+      if (nominations.filter((n) => n.category === cat).length >= 2) {
+        toast('Max 2 nominations per category — "' + cat + '" is full!', 'warn');
+        ticketEl.classList.remove('shake');
+        void ticketEl.offsetWidth;
+        ticketEl.classList.add('shake');
+        return;
+      }
+
+      const entry = {
+        id: Date.now() + Math.random().toString(36).slice(2, 7),
+        category: cat,
+        nominee: nominee,
+        reason: reason,
+        nominator: nominator,
+        ts: Date.now()
+      };
+
+      nominations.push(entry);
+      saveNoms();
+      sendToBackend(entry);
+
+      const btn = $('submitBtn');
+      const r = btn.getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + r.height / 2, 80);
+      toast('Nomination submitted! 🎉', 'ok');
+
+      e.target.reset();
+      updateReasonCount();
+      updateTicket(true);
+      renderMyNoms();
+      updateCatBadges();
+    });
+
+    $('copyBtn').addEventListener('click', async () => {
+      if (!nominations.length) {
+        toast('Nominate someone first!', 'info');
+        return;
+      }
+      const text = nominations.map((n, i) =>
+        (i + 1) + '. Category: ' + n.category + '\n' +
+        'Nominee: ' + n.nominee + '\n' +
+        'Reason: ' + n.reason
+      ).join('\n\n');
+
+      try {
+        await navigator.clipboard.writeText(text);
+        toast('Copied! Paste it into the Atsu post 📋', 'ok');
+      } catch (err) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e2) {}
+        ta.remove();
+        toast('Copied! Paste it into the Atsu post 📋', 'ok');
+      }
+    });
+
+    /* =========================================================
+       Categories tab
+       ========================================================= */
+    const catGrid = $('catGrid');
+
+    function renderCatGrid() {
+      catGrid.innerHTML = CATEGORIES.map((c, i) => (
+        '<button type="button" class="cat-card" data-cat="' + esc(c.name) + '" style="--i:' + i + '">' +
+          '<span class="cat-emoji">' + c.emoji + '</span>' +
+          '<span class="cat-body">' +
+            '<span class="cat-name">' + esc(c.name) + '</span>' +
+            '<span class="cat-desc">' + esc(c.desc) + '</span>' +
+          '</span>' +
+          '<span class="cat-meta">' +
+            '<span class="cat-pick" data-pick="' + esc(c.name) + '" hidden></span>' +
+            '<span class="cat-arrow">›</span>' +
+          '</span>' +
+        '</button>'
+      )).join('');
+
+      catGrid.querySelectorAll('.cat-card').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectCategory(btn.dataset.cat);
+          switchTab('nominate');
+          setTimeout(() => { try { nomineeEl.focus(); } catch (e) {} }, 350);
+        });
+      });
+
+      updateCatBadges();
+    }
+
+    function updateCatBadges() {
+      document.querySelectorAll('.cat-pick').forEach((el) => {
+        const cat = el.dataset.pick;
+        const count = nominations.filter((n) => n.category === cat).length;
+        if (count > 0) {
+          el.hidden = false;
+          el.textContent = count >= 2 ? '2/2 FULL' : count + '/2';
+          el.classList.toggle('full', count >= 2);
+        } else {
+          el.hidden = true;
+        }
+      });
+    }
+
+    $('catSearch').addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      let visible = 0;
+      catGrid.querySelectorAll('.cat-card').forEach((card) => {
+        const match = card.textContent.toLowerCase().indexOf(q) !== -1;
+        card.style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+      $('catEmpty').classList.toggle('hidden', visible !== 0);
+    });
+
+    /* =========================================================
+       Voting
+       ========================================================= */
+    const VOTE_KEY = 'atsu_yb_2026_votes';
+    let myVotes = loadJSON(VOTE_KEY, {});
+    if (!myVotes || typeof myVotes !== 'object') myVotes = {};
+    let voteData = null;
+
+    function initVoteData() {
+      const params = new URLSearchParams(location.search);
+      const demo = params.get('demo') === '1';
+      const phase = getPhase();
+      const live = demo || phase === 'voting' || phase === 'results';
+
+      let source = [];
+      if (demo) source = DEMO_FINALISTS;
+      else if (live) source = CONFIG.FINALISTS;
+
+      if (!source || !source.length) {
+        voteData = null;
+        return;
+      }
+
+      voteData = source.map((f) => ({
+        category: f.category,
+        options: (f.options || []).map((o) => ({
+          name: o.name,
+          votes: Number(o.votes) || 0
+        }))
+      }));
+    }
+
+    function renderVote() {
+      const params = new URLSearchParams(location.search);
+      const demo = params.get('demo') === '1';
+      const phase = getPhase();
+      const live = demo || phase === 'voting' || phase === 'results';
+
+      const lockedEl = $('voteLocked');
+      const listEl = $('voteList');
+      const embedEl = $('voteEmbed');
+      const bannerEl = $('demoBanner');
+
+      // External poll link / embed CTA
+      if (CONFIG.VOTE_URL && live && !demo) {
+        lockedEl.classList.add('hidden');
+        listEl.classList.add('hidden');
+        bannerEl.classList.add('hidden');
+        embedEl.classList.remove('hidden');
+        $('voteEmbedLink').href = CONFIG.VOTE_URL;
+        return;
+      }
+      embedEl.classList.add('hidden');
+
+      if (!voteData) {
+        listEl.classList.add('hidden');
+        bannerEl.classList.add('hidden');
+        lockedEl.classList.remove('hidden');
+
+        const icon = $('voteLockIcon');
+        const title = $('voteLockedTitle');
+        const text = $('voteLockedText');
+
+        if (phase === 'results') {
+          icon.textContent = '🏆';
+          title.textContent = 'Winners announced!';
+          text.textContent = 'Head to the Book tab to flip through the Yearbook.';
+        } else if (phase === 'voting') {
+          icon.textContent = '🗳️';
+          title.textContent = 'Finalists are being tallied';
+          text.textContent = 'Check back shortly — voting runs through Dec 31.';
+        } else {
+          icon.textContent = '🔒';
+          title.textContent = 'Voting opens December 26';
+          text.textContent = 'Top nominations become finalists. The poll runs Dec 26–31.';
+        }
+        return;
+      }
+
+      lockedEl.classList.add('hidden');
+      bannerEl.classList.toggle('hidden', !demo);
+      listEl.classList.remove('hidden');
+
+      listEl.innerHTML = voteData.map((f, fi) => {
+        const total = Math.max(1, f.options.reduce((a, o) => a + o.votes, 0));
+        const myPick = myVotes[f.category];
+        const emoji = getCatEmoji(f.category);
+
+        const optionsHtml = f.options.map((o) => {
+          const pct = Math.round((o.votes / total) * 100);
+          const voted = myPick === o.name;
+          const dim = myPick && !voted;
+          return (
+            '<button type="button" class="vote-opt ' + (voted ? 'voted ' : '') + (dim ? 'dim' : '') + '" ' +
+              'data-opt="' + esc(o.name) + '" ' + (myPick ? 'disabled' : '') + '>' +
+              '<span class="vo-name">' + esc(o.name) + '</span>' +
+              '<span class="vo-pct">' + pct + '%</span>' +
+              '<span class="vo-bar"><i data-target="' + pct + '" style="width:0%"></i></span>' +
+            '</button>'
+          );
+        }).join('');
+
+        return (
+          '<div class="vote-card card stagger-item" style="--i:' + fi + '" data-vcat="' + esc(f.category) + '">' +
+            '<div class="vote-head"><span class="vote-emoji">' + emoji + '</span><h3>' + esc(f.category) + '</h3></div>' +
+            '<div class="vote-options">' + optionsHtml + '</div>' +
+          '</div>'
+        );
+      }).join('');
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          listEl.querySelectorAll('.vo-bar i').forEach((el) => {
+            el.style.width = (el.dataset.target || 0) + '%';
+          });
+        });
+      });
+
+      listEl.querySelectorAll('.vote-opt').forEach((btn) => {
+        btn.addEventListener('click', () => handleVote(btn));
+      });
+    }
+
+    function handleVote(btn) {
+      const card = btn.closest('.vote-card');
+      if (!card) return;
+      const cat = card.dataset.vcat;
+
+      if (myVotes[cat]) {
+        toast('You already voted in this category.', 'info');
+        return;
+      }
+
+      const optName = btn.dataset.opt;
+      const f = voteData.find((x) => x.category === cat);
+      if (!f) return;
+      const o = f.options.find((x) => x.name === optName);
+      if (!o) return;
+
+      o.votes += 1;
+      myVotes[cat] = optName;
+      saveJSON(VOTE_KEY, myVotes);
+
+      const total = Math.max(1, f.options.reduce((a, x) => a + x.votes, 0));
+
+      card.querySelectorAll('.vote-opt').forEach((el) => {
+        const name = el.dataset.opt;
+        const option = f.options.find((x) => x.name === name);
+        if (!option) return;
+        const pct = Math.round((option.votes / total) * 100);
+        const pctEl = el.querySelector('.vo-pct');
+        const bar = el.querySelector('.vo-bar i');
+        if (pctEl) pctEl.textContent = pct + '%';
+        if (bar) bar.style.width = pct + '%';
+        el.disabled = true;
+        if (name === optName) {
+          el.classList.add('voted');
+          el.classList.remove('dim');
+        } else {
+          el.classList.add('dim');
+        }
+      });
+
+      const r = btn.getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + 20, 26);
+      toast('Vote counted! ✅', 'ok');
+    }
+
+    /* =========================================================
+       Yearbook 3D book
+       ========================================================= */
+    const bookEl = $('book');
+    const bookPageEl = $('bookPage');
+    const bookCoverEl = $('bookCover');
+    const bookControlsEl = $('bookControls');
+    const bookPageNumEl = $('bookPageNum');
+    const bookHintEl = $('bookHint');
+
+    let bookOpen = false;
+    let bookIndex = 0;
+    let bookFlipping = false;
+    let bookPages = [];
+
+    function buildBookPages() {
+      const winners = Array.isArray(CONFIG.WINNERS) ? CONFIG.WINNERS : [];
+      const pages = [{ type: 'cover' }];
+
+      if (!winners.length) {
+        pages.push({ type: 'soon' });
+      } else {
+        for (let i = 0; i < winners.length; i += 3) {
+          pages.push({ type: 'winners', items: winners.slice(i, i + 3) });
+        }
+        pages.push({ type: 'closing' });
+      }
+
+      bookPages = pages;
+      if (bookIndex >= pages.length) bookIndex = 0;
+    }
+
+    function renderBookPage() {
+      const p = bookPages[bookIndex];
+      if (!p) {
+        bookPageEl.innerHTML = '';
+        return;
+      }
+
+      if (p.type === 'cover') {
+        bookPageEl.innerHTML =
+          '<div class="page-kicker">ATSU COMMUNITY</div>' +
+          '<div class="page-title">Yearbook <em>2026</em></div>' +
+          '<div class="page-rule"></div>' +
+          '<div class="page-body">' +
+            '<div class="page-lead">Class of 2026</div>' +
+            '<p class="page-text">From old-gen repfarmers to new-gen slop posters — this is your year.</p>' +
+            '<div class="page-stats">' +
+              '<div><b>19</b><small>categories</small></div>' +
+              '<div><b>1</b><small>community</small></div>' +
+              '<div><b>∞</b><small>memories</small></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="page-foot">📖 Atsu User Yearbook</div>';
+      } else if (p.type === 'soon') {
+        bookPageEl.innerHTML =
+          '<div class="page-kicker">WINNERS</div>' +
+          '<div class="page-title">Coming soon</div>' +
+          '<div class="page-rule"></div>' +
+          '<p class="page-text">Winners are announced in the first week of January. Voting runs Dec 26–31.</p>' +
+          '<div class="skeleton-lines"><i></i><i></i><i></i><i></i></div>' +
+          '<div class="page-foot">✨ Stay tuned</div>';
+      } else if (p.type === 'winners') {
+        const rows = p.items.map((w) => (
+          '<div class="winner-row">' +
+            '<div class="w-cat">' + getCatEmoji(w.category) + ' ' + esc(w.category) + '</div>' +
+            '<div class="w-name">' + esc(w.name) + '</div>' +
+            (w.note ? '<div class="w-note">"' + esc(w.note) + '"</div>' : '') +
+          '</div>'
+        )).join('');
+        bookPageEl.innerHTML =
+          '<div class="page-kicker">WINNERS</div>' +
+          '<div class="winner-list">' + rows + '</div>' +
+          '<div class="page-foot">Class of 2026</div>';
+      } else if (p.type === 'closing') {
+        bookPageEl.innerHTML =
+          '<div class="page-kicker">THE END</div>' +
+          '<div class="page-title">Thank you</div>' +
+          '<div class="page-rule"></div>' +
+          '<p class="page-text">Thanks for making Atsu… Atsu. See you in the next yearbook.</p>' +
+          '<div class="page-sign">Sincerely,<br><b>Angel and the gang</b></div>' +
+          '<div class="page-foot">✦</div>';
+      }
+
+      updateBookControls();
+    }
+
+    function updateBookControls() {
+      if (!bookPageNumEl || !bookControlsEl) return;
+      bookPageNumEl.textContent = (bookIndex + 1) + ' / ' + bookPages.length;
+      const prev = $('bookPrev');
+      const next = $('bookNext');
+      if (prev) prev.disabled = bookIndex === 0 || bookFlipping;
+      if (next) next.disabled = bookIndex === bookPages.length - 1 || bookFlipping;
+      bookControlsEl.classList.toggle('hidden', !bookOpen);
+    }
+
+    function flipTo(next, dir) {
+      if (bookFlipping || next < 0 || next >= bookPages.length) return;
+      bookFlipping = true;
+      updateBookControls();
+
+      const p = bookPageEl;
+      p.style.transition = 'transform .3s cubic-bezier(.4,0,.2,1), opacity .3s ease';
+      p.style.transformOrigin = dir > 0 ? 'left center' : 'right center';
+      p.style.transform = 'rotateY(' + (dir > 0 ? -78 : 78) + 'deg)';
+      p.style.opacity = '0';
+
+      setTimeout(() => {
+        bookIndex = next;
+        renderBookPage();
+
+        p.style.transition = 'none';
+        p.style.transform = 'rotateY(' + (dir > 0 ? 78 : -78) + 'deg)';
+        p.style.opacity = '0';
+        void p.offsetWidth;
+
+        p.style.transition = 'transform .34s cubic-bezier(.2,.8,.2,1), opacity .3s ease';
+        p.style.transform = 'rotateY(0deg)';
+        p.style.opacity = '1';
+
+        setTimeout(() => {
+          p.style.transition = '';
+          p.style.transformOrigin = '';
+          p.style.transform = '';
+          p.style.opacity = '';
+          bookFlipping = false;
+          updateBookControls();
+        }, 380);
+      }, 310);
+    }
+
+    function openBook() {
+      if (bookOpen) return;
+      bookOpen = true;
+      bookEl.classList.add('open');
+      bookHintEl.textContent = 'Swipe or use the arrows to flip pages.';
+      bookControlsEl.classList.remove('hidden');
+
+      const r = bookEl.getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + r.height / 2, 60);
+      updateBookControls();
+    }
+
+    function closeBook() {
+      if (!bookOpen) return;
+      bookOpen = false;
+      bookEl.classList.remove('open');
+      bookHintEl.textContent = 'Tap the book to open it ✨';
+      bookControlsEl.classList.add('hidden');
+    }
+
+    bookCoverEl.addEventListener('click', () => {
+      if (bookOpen) closeBook();
+      else openBook();
+    });
+
+    $('bookPrev').addEventListener('click', () => flipTo(bookIndex - 1, -1));
+    $('bookNext').addEventListener('click', () => flipTo(bookIndex + 1, 1));
+
+    // Swipe to flip pages
+    let touchStartX = null;
+    let touchStartY = null;
+
+    bookEl.addEventListener('touchstart', (e) => {
+      if (!bookOpen || !e.touches || !e.touches.length) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    bookEl.addEventListener('touchend', (e) => {
+      if (!bookOpen || touchStartX === null) return;
+      const t = e.changedTouches && e.changedTouches[0];
+      if (!t) { touchStartX = touchStartY = null; return; }
+
+      const dx = t.clientX - touchStartX;
+      const dy = t.clientY - touchStartY;
+      touchStartX = touchStartY = null;
+
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) flipTo(bookIndex + 1, 1);
+        else flipTo(bookIndex - 1, -1);
+      }
+    }, { passive: true });
+
+    /* =========================================================
+       Init
+       ========================================================= */
+    (function init() {
+      buildCategorySelect();
+      renderCatGrid();
+      buildBookPages();
+      renderBookPage();
+      renderMyNoms();
+      updateReasonCount();
+      updateTicket(false);
+      initVoteData();
+      tickCountdown();
+      setInterval(tickCountdown, 1000);
+      switchTab('nominate', true);
+    })();
+  </script>
+</body>
+</html>
