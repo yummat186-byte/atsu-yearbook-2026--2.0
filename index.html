@@ -1,291 +1,1216 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>Atsu User Yearbook 2026 — Nominations</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f3ede0">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
-<style>
-:root{--paper:#f3ede0;--ink:#2b2438;--pink:#ff7aa8;--mint:#7fe0b8;--sun:#ffd34d;--sky:#8ec5ff;--card:#fffaf0}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:Fredoka,system-ui,sans-serif;background:var(--paper);color:var(--ink);padding-bottom:84px;overflow-x:hidden;background-image:radial-gradient(#d8ceb5 1.3px,transparent 1.3px);background-size:22px 22px}
-.blob{position:fixed;border-radius:50%;filter:blur(50px);opacity:.45;z-index:-1;animation:drift 14s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translate(40px,60px) scale(1.2)}}
-.tick{background:var(--ink);color:var(--sun);overflow:hidden;white-space:nowrap;padding:8px 0;font-weight:700;font-size:13px;letter-spacing:.12em;padding-top:calc(8px + env(safe-area-inset-top))}
-.tick div{display:inline-block;animation:mq 22s linear infinite}
-@keyframes mq{to{transform:translateX(-50%)}}
-main{max-width:640px;margin:0 auto;padding:0 16px}
-.hero{text-align:center;padding:42px 4px 26px;position:relative;min-height:340px}
-.hero small{letter-spacing:.25em;font-weight:700;font-size:12px}
-h1{font-size:clamp(36px,11vw,58px);line-height:1.05;margin:12px 0}
-h1 .w{display:inline-block}
-h1 .l{display:inline-block;opacity:0;transform:translateY(40px) rotate(8deg);animation:in .6s cubic-bezier(.3,1.6,.5,1) forwards}
-h1 .l:hover{animation:wob .5s}
-@keyframes in{to{opacity:1;transform:none}}
-@keyframes wob{50%{transform:translateY(-12px) rotate(-10deg) scale(1.2)}}
-.hl{background:linear-gradient(100deg,var(--sun),var(--pink),var(--sun));background-size:200%;animation:sh 4s linear infinite;border:3px solid var(--ink);border-radius:14px;padding:0 .18em;box-shadow:5px 5px 0 var(--ink);display:inline-block;transform:rotate(-2deg)}
-@keyframes sh{to{background-position:200%}}
-.hero p{max-width:430px;margin:8px auto}
-.hand{font-family:Caveat,cursive;font-size:21px}
-.st{position:absolute;font-size:40px;cursor:grab;touch-action:none;user-select:none;animation:fl 4s ease-in-out infinite;z-index:3;filter:drop-shadow(2px 3px 0 rgba(43,36,56,.25))}
-.st.drag{animation:none;cursor:grabbing;transform:scale(1.3) rotate(10deg)}
-.st.spin{animation:spin .7s}
-@keyframes fl{50%{transform:translateY(-10px) rotate(8deg)}}
-@keyframes spin{to{transform:rotate(360deg) scale(1.4)}}
-.hint{font-size:12px;opacity:.6;margin-top:6px}
-.card{background:var(--card);border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);padding:20px;margin:30px 0;position:relative;opacity:0;transform:translateY(40px) rotate(-1deg);transition:opacity .7s,transform .7s cubic-bezier(.2,1.2,.4,1);will-change:transform}
-.card.show{opacity:1;transform:none}
-.card.tilt{transition:transform .1s}
-h2{margin:0 0 6px;font-size:25px}
-.tag{position:absolute;top:-16px;right:14px;background:var(--pink);border:3px solid var(--ink);border-radius:999px;padding:2px 13px;font-weight:700;font-size:13px;animation:wig 3s ease-in-out infinite}
-@keyframes wig{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-4deg) scale(1.06)}}
-.banner{background:#ffe3e3;border:2px dashed #d33;border-radius:12px;padding:8px 12px;font-size:14px;margin:12px 0}
-.count{display:flex;gap:8px;justify-content:center;margin:14px 0 4px}
-.count div{background:var(--ink);color:var(--paper);border-radius:14px;padding:8px 0;min-width:70px;text-align:center}
-.count b{display:block;font-size:28px;transition:transform .2s}
-.count b.pop{animation:pop .35s}
-@keyframes pop{50%{transform:translateY(-6px) scale(1.25);color:var(--sun)}}
-.count i{font-size:11px;font-style:normal;opacity:.8}
-label{display:block;font-weight:600;margin:14px 0 4px;font-size:14px}
-input,select,textarea{width:100%;font:inherit;padding:12px;border:3px solid var(--ink);border-radius:13px;background:#fff;color:var(--ink);transition:transform .15s,box-shadow .15s}
-input:focus,select:focus,textarea:focus{outline:none;transform:scale(1.02);box-shadow:0 0 0 5px var(--sky)}
-.cnt{text-align:right;font-size:12px}
-.ticket{margin:18px 0;border:3px dashed var(--ink);border-radius:14px;padding:12px 14px;background:#fff3b8;transform:rotate(-1.5deg);transition:transform .3s;position:relative}
-.ticket:hover{transform:rotate(1deg) scale(1.03)}
-.ticket.fly{animation:fly .9s cubic-bezier(.6,-.3,.7,1) forwards}
-@keyframes fly{to{transform:translate(120%,-300px) rotate(40deg) scale(.3);opacity:0}}
-.ticket .c{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-.ticket .n{font-size:22px;font-weight:700;word-break:break-word}
-.ticket .r{font-family:Caveat,cursive;font-size:21px}
-.btn{font:inherit;font-weight:700;border:3px solid var(--ink);border-radius:15px;padding:13px 16px;background:var(--pink);color:var(--ink);box-shadow:4px 4px 0 var(--ink);cursor:pointer;width:100%;margin-top:10px;text-decoration:none;display:block;text-align:center;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
-.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
-.btn.main{animation:pulse 2s infinite}
-@keyframes pulse{50%{box-shadow:4px 4px 0 var(--ink),0 0 0 8px rgba(255,122,168,.35)}}
-.btn.alt{background:var(--mint)}
-.btn:disabled{opacity:.6}
-.rp{position:absolute;border-radius:50%;background:rgba(255,255,255,.7);transform:scale(0);animation:rp .6s forwards;pointer-events:none}
-@keyframes rp{to{transform:scale(4);opacity:0}}
-.cats{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
-.chip{font:inherit;font-size:14px;border:2px solid var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer;opacity:0;transform:scale(.5);transition:transform .2s;box-shadow:2px 2px 0 var(--ink)}
-.cats.show .chip{animation:chip .5s forwards;animation-delay:calc(var(--i)*45ms)}
-@keyframes chip{to{opacity:1;transform:scale(1)}}
-.chip:hover{transform:scale(1.12) rotate(-3deg)!important}
-.chip:active{transform:scale(.9)!important}
-.nom{border-bottom:2px dotted #b9ad92;padding:8px 0;font-size:15px;animation:in .5s}
-.nom b{color:#b5306a}
-ol{padding-left:20px}li{margin:7px 0}
-.locked{text-align:center;padding:10px}.locked .e{font-size:46px;display:inline-block;animation:fl 2.5s infinite}
-.bwrap{display:flex;flex-direction:column;align-items:center;margin-top:14px}
-.book{width:230px;height:300px;position:relative;perspective:1000px;cursor:pointer;transition:transform .3s}
-.book:hover{transform:rotate(-2deg) scale(1.03)}
-.pg{position:absolute;inset:0;border:3px solid var(--ink);border-radius:6px 18px 18px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;transform-origin:left center;transition:transform .9s cubic-bezier(.5,0,.2,1),opacity .9s;backface-visibility:hidden;box-shadow:5px 5px 0 var(--ink)}
-.pg.out{transform:rotateY(-110deg);opacity:0;pointer-events:none}
-.pg.p0{background:var(--pink)}.pg.p1{background:#fff}.pg.p2{background:var(--sun)}.pg.p3{background:var(--mint)}
-.bn{display:flex;gap:10px;margin-top:16px}.bn .btn{margin:0;width:auto;padding:8px 18px}
-nav{position:fixed;bottom:0;left:0;right:0;background:var(--ink);display:flex;justify-content:space-around;padding:9px 0 calc(9px + env(safe-area-inset-bottom));z-index:20}
-nav a{color:var(--paper);text-decoration:none;font-size:13px;font-weight:600;transition:transform .2s}
-nav a:active{transform:scale(1.3) translateY(-4px)}
-footer{text-align:center;font-size:13px;padding:10px 10px 20px}
-.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,160px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;transition:.4s cubic-bezier(.3,1.5,.5,1);z-index:30;max-width:90%;text-align:center}
-.toast.show{transform:translate(-50%,0)}
-.fx{position:fixed;pointer-events:none;z-index:25;animation:fx 1.8s ease-out forwards}
-@keyframes fx{to{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
-.sp{position:fixed;pointer-events:none;z-index:25;font-size:16px;color:var(--pink);animation:spk .8s forwards}
-@keyframes spk{to{transform:translateY(24px) scale(0) rotate(180deg);opacity:0}}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.card,.chip,h1 .l{opacity:1;transform:none}}
-</style>
+  <meta charset="utf-8" />
+  <title>Atsu User Yearbook 2026 — Nominations</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f3ede0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <style>
+    :root {
+      --paper: #f3ede0;
+      --paper-2: #faf6ec;
+      --paper-3: #e7decb;
+      --ink: #191815;
+      --ink-muted: #575249;
+      --ink-faint: #878072;
+      --crimson: #9b2c2c;
+      --crimson-dark: #741f1f;
+      --navy: #1f303d;
+      --gold: #d9a441;
+      --gold-light: #f2d388;
+      --green: #2d5a43;
+      --border: 2px solid var(--ink);
+      --shadow: 4px 4px 0 var(--ink);
+      --shadow-sm: 2px 2px 0 var(--ink);
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--paper);
+      background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 27px, rgba(25,24,21,.055) 27px, rgba(25,24,21,.055) 28px);
+      color: var(--ink);
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-bottom: calc(108px + env(safe-area-inset-bottom));
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--gold); color: var(--ink); }
+    .hidden { display: none !important; }
+    [hidden] { display: none !important; }
+
+    .aurora {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+      background:
+        radial-gradient(circle at 12px 12px, rgba(155,44,44,.12) 0 1.5px, transparent 2px),
+        radial-gradient(circle at calc(100% - 12px) calc(100% - 12px), rgba(31,48,61,.12) 0 1.5px, transparent 2px);
+    }
+    .aurora::after {
+      content: ""; position: absolute; inset: 0; opacity: .22;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    }
+    .blob { display: none; }
+
+    .app { max-width: 520px; margin: 0 auto; padding: calc(18px + env(safe-area-inset-top)) 16px 0; }
+    .view { display: none; }
+    .view.active { display: block; animation: viewIn .32s cubic-bezier(.2,.8,.2,1); }
+    @keyframes viewIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .view.stagger .cat-card { animation: riseIn .4s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 28ms); }
+    .view.stagger .stagger-item { animation: riseIn .42s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 45ms); }
+
+    .hero {
+      position: relative; text-align: center; padding: 8px 4px 22px;
+      border-bottom: 2px dashed rgba(25,24,21,.25); margin-bottom: 20px;
+    }
+    .hero-art { position: relative; height: 132px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+    .hero-art::before {
+      content: "EST. 2026"; position: absolute; top: 2px; left: 50%; transform: translateX(-50%);
+      font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: .22em;
+      color: var(--ink-faint); border-bottom: 1px solid var(--ink-faint); padding-bottom: 2px;
+    }
+    .hero-art::after {
+      content: ""; position: absolute; width: 112px; height: 112px;
+      border: 2px dashed var(--crimson); border-radius: 50%; opacity: .35; transform: rotate(-12deg); pointer-events: none;
+    }
+    .hero-book { width: 100px; height: auto; position: relative; z-index: 1; filter: drop-shadow(3px 4px 0 rgba(25,24,21,.85)); animation: floaty 6s ease-in-out infinite; }
+    @keyframes floaty { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(1.5deg); } }
+    .spark { position: absolute; font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 13px; color: var(--crimson); opacity: .75; }
+    .s1 { top: 18%; left: 20%; }
+    .s2 { top: 24%; right: 20%; color: var(--navy); font-size: 16px; }
+    .s3 { bottom: 18%; left: 24%; color: var(--gold); }
+    .s4 { bottom: 22%; right: 23%; color: var(--navy); font-size: 11px; }
+    .float-page { display: none; }
+
+    .eyebrow {
+      display: inline-block; font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--ink); background: var(--gold); border: 2px solid var(--ink);
+      box-shadow: var(--shadow-sm); padding: 4px 12px; border-radius: 4px; margin-bottom: 12px; transform: rotate(-1deg);
+    }
+    .hero-title {
+      font-family: 'Fraunces', Georgia, serif; font-size: clamp(35px, 9.5vw, 45px);
+      line-height: .98; letter-spacing: -.025em; font-weight: 900; margin: 0 0 12px; color: var(--ink);
+    }
+    .hero-title .grad {
+      display: inline-block; background: none; color: var(--crimson); font-style: italic; font-weight: 700;
+      border-bottom: 4px solid var(--gold); padding-bottom: 1px; animation: none;
+    }
+    .hero-sub { color: var(--ink-muted); font-size: 14px; max-width: 350px; margin: 0 auto 10px; }
+    .credits { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-faint); margin-bottom: 4px; }
+    .credits b { color: var(--ink); font-weight: 600; }
+
+    .announce-banner {
+      margin: 10px auto 0; max-width: 360px; font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px; font-weight: 600; color: var(--ink); background: var(--gold-light);
+      border: 2px solid var(--ink); box-shadow: var(--shadow-sm); border-radius: 4px; padding: 8px 12px;
+    }
+    .conn-warn {
+      margin-top: 10px; font-size: 11.5px; font-family: 'IBM Plex Mono', monospace;
+      color: var(--crimson-dark); background: #f8dedc; border: 2px solid var(--crimson); border-radius: 4px; padding: 8px 12px;
+    }
+
+    .countdown-wrap { margin-top: 18px; }
+    .countdown-label { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 8px; font-weight: 600; }
+    .countdown { display: flex; justify-content: center; gap: 8px; }
+    .cd-box { min-width: 60px; padding: 8px 4px 6px; border-radius: 6px; background: var(--paper-2); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+    .cd-box span { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); letter-spacing: .02em; }
+    .cd-box small { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 8.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); margin-top: 2px; }
+    .cd-box.pop span { animation: cdPop .35s ease; }
+    @keyframes cdPop { 0% { transform: scale(1); } 40% { transform: scale(1.16); color: var(--crimson); } 100% { transform: scale(1); } }
+
+    .section-head { margin: 4px 2px 14px; }
+    .section-head h2 { font-family: 'Fraunces', Georgia, serif; font-size: 25px; font-weight: 900; letter-spacing: -.02em; margin: 0 0 4px; color: var(--ink); }
+    .section-head p { margin: 0; color: var(--ink-muted); font-size: 13px; }
+    .card { background: var(--paper-2); border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+
+    .closed-banner {
+      margin-bottom: 14px; padding: 11px 14px; border-radius: 6px;
+      font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600;
+      color: var(--paper-2); background: var(--navy); border: 2px solid var(--ink); box-shadow: var(--shadow-sm); text-align: center;
+    }
+
+    .form-card { padding: 18px 16px 16px; display: flex; flex-direction: column; gap: 14px; }
+    .form-card.disabled { opacity: .58; pointer-events: none; filter: grayscale(.4); }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label {
+      font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; color: var(--ink);
+      letter-spacing: .06em; text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .field .opt { font-weight: 500; color: var(--ink-faint); font-size: 10px; letter-spacing: .08em; }
+    input, select {
+      width: 100%; background: #fffdf7; border: 2px solid var(--ink); color: var(--ink);
+      border-radius: 6px; padding: 11px 12px; font-size: 16px; font-family: 'IBM Plex Sans', sans-serif;
+      outline: none; appearance: none; -webkit-appearance: none; box-shadow: inset 2px 2px 0 rgba(25,24,21,.06);
+      transition: border-color .15s, box-shadow .15s, background .15s;
+    }
+    input::placeholder { color: var(--ink-faint); font-style: italic; }
+    input:focus, select:focus {
+      border-color: var(--crimson); box-shadow: inset 2px 2px 0 rgba(25,24,21,.06), 0 0 0 3px rgba(155,44,44,.18); background: #fff;
+    }
+    input:disabled, select:disabled, button:disabled { cursor: not-allowed; }
+    .select-wrap { position: relative; }
+    .select-wrap select { padding-right: 36px; font-weight: 500; }
+    .select-wrap .chev { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--ink); pointer-events: none; font-size: 13px; font-weight: 700; }
+    select option { background: #fffdf7; color: var(--ink); }
+    .count { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+    .count.near { color: var(--crimson); }
+    .count.max { color: var(--crimson-dark); font-weight: 700; }
+
+    .ticket {
+      position: relative; border-radius: 6px; padding: 15px 15px 13px; background: #fdf6e2;
+      border: 2px dashed var(--ink); box-shadow: var(--shadow-sm); overflow: hidden;
+    }
+    .ticket::before {
+      content: "NO. 2026"; position: absolute; top: 6px; right: 8px;
+      font-family: 'IBM Plex Mono', monospace; font-size: 8px; color: var(--ink-faint); letter-spacing: .1em;
+    }
+    .ticket.bump { animation: bump .22s ease; }
+    @keyframes bump { 50% { transform: scale(1.015) rotate(-.4deg); } }
+    .ticket-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+    .ticket-label { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: .16em; color: var(--crimson); font-weight: 700; flex: none; }
+    .ticket-cat { font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; color: var(--paper-2); background: var(--navy); padding: 2px 8px; border-radius: 3px; max-width: 64%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ticket-name { font-family: 'Fraunces', Georgia, serif; font-size: 22px; font-weight: 900; color: var(--ink); margin-bottom: 2px; word-break: break-word; }
+    .ticket-reason { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: 13.5px; color: var(--ink-muted); min-height: 20px; margin-bottom: 9px; word-break: break-word; }
+    .ticket-foot { display: flex; justify-content: space-between; align-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--ink-faint); border-top: 1.5px dashed rgba(25,24,21,.25); padding-top: 7px; }
+    .ticket-spark { color: var(--crimson); font-size: 12px; }
+
+    .btn {
+      position: relative; border: 2px solid var(--ink); border-radius: 8px; padding: 13px 16px;
+      font-size: 13.5px; font-weight: 700; font-family: 'IBM Plex Mono', monospace;
+      text-transform: uppercase; letter-spacing: .05em; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform .1s ease, box-shadow .1s ease; box-shadow: var(--shadow);
+    }
+    .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+    .btn.primary { background: var(--crimson); color: #fffdf8; }
+    .btn.primary::after { display: none; }
+    .btn.ghost { background: var(--paper-3); color: var(--ink); box-shadow: var(--shadow-sm); font-size: 12px; padding: 11px; }
+    .btn:disabled { opacity: .45; pointer-events: none; }
+
+    .shake { animation: shake .38s ease; }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px)} 40%{transform:translateX(5px)} 60%{transform:translateX(-3px)} 80%{transform:translateX(2px)} }
+
+    .your-noms { padding: 16px; margin-top: 18px; }
+    .yn-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .yn-head h3 { margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 19px; font-weight: 900; }
+    .pill { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; background: var(--gold); color: var(--ink); border: 2px solid var(--ink); padding: 1px 8px; border-radius: 999px; }
+    .nom-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .nom-item { display: flex; gap: 10px; align-items: flex-start; background: #fdf6e2; border: 1.5px solid var(--ink); border-radius: 6px; padding: 10px 12px; animation: riseIn .35s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes riseIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .ni-body { flex: 1; min-width: 0; }
+    .nom-cat { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--crimson); margin-bottom: 2px; }
+    .nom-name { font-weight: 700; font-size: 15px; word-break: break-word; font-family: 'Fraunces', serif; }
+    .nom-reason { font-size: 12.5px; color: var(--ink-muted); font-style: italic; word-break: break-word; }
+    .empty-note { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: var(--ink-faint); text-align: center; padding: 12px 0 4px; }
+
+    .search-wrap { position: relative; margin-bottom: 14px; }
+    .search-wrap svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--ink-muted); pointer-events: none; }
+    .search-wrap input { padding-left: 36px; font-size: 15px; }
+    .cat-grid { display: flex; flex-direction: column; gap: 9px; }
+    .cat-card {
+      display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+      background: var(--paper-2); border: 2px solid var(--ink); border-radius: 8px; padding: 11px 12px;
+      color: var(--ink); font-family: inherit; cursor: pointer; box-shadow: var(--shadow-sm);
+      transition: transform .12s, box-shadow .12s, background .15s; position: relative; overflow: hidden;
+    }
+    .cat-card:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); background: #fdf6e2; }
+    .cat-emoji { width: 40px; height: 40px; border-radius: 6px; background: var(--paper-3); border: 1.5px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: 19px; flex: none; }
+    .cat-body { flex: 1; min-width: 0; }
+    .cat-name { display: block; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 15px; line-height: 1.2; }
+    .cat-desc { display: block; font-size: 11.5px; color: var(--ink-muted); margin-top: 2px; line-height: 1.35; }
+    .cat-meta { flex: none; display: flex; align-items: center; gap: 6px; }
+    .cat-pick { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: var(--navy); color: var(--paper-2); white-space: nowrap; }
+    .cat-pick.full { background: var(--crimson); color: #fffdf8; }
+    .cat-arrow { color: var(--ink); font-size: 17px; font-weight: 700; }
+
+    .demo-banner { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; color: var(--ink); background: var(--gold-light); border: 2px solid var(--ink); box-shadow: var(--shadow-sm); border-radius: 6px; padding: 8px 12px; text-align: center; margin-bottom: 14px; }
+    .vote-tools { display: flex; gap: 8px; margin-bottom: 14px; }
+    .vote-tools .btn { flex: 1; padding: 10px 12px; font-size: 11.5px; }
+
+    .locked { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 34px 22px; gap: 6px; }
+    .lock-ic { font-size: 34px; filter: drop-shadow(2px 2px 0 var(--ink)); }
+    .locked h3 { margin: 8px 0 0; font-family: 'Fraunces', Georgia, serif; font-size: 21px; font-weight: 900; }
+    .locked p { margin: 0; color: var(--ink-muted); font-size: 13px; max-width: 290px; }
+    .locked-pill { margin-top: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 700; letter-spacing: .1em; color: var(--paper-2); background: var(--navy); border: 2px solid var(--ink); border-radius: 4px; padding: 4px 12px; }
+
+    .vote-list { display: flex; flex-direction: column; gap: 16px; }
+    .vote-card { padding: 15px 14px; }
+    .vote-head { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1.5px dashed rgba(25,24,21,.25); }
+    .vote-emoji { font-size: 19px; }
+    .vote-head h3 { margin: 0; font-family: 'Fraunces', Georgia, serif; font-size: 17px; font-weight: 900; }
+    .vote-opt {
+      display: grid; grid-template-columns: 1fr auto; grid-template-areas: "name pct" "bar bar";
+      gap: 5px 8px; width: 100%; text-align: left; background: #fffdf7; border: 1.5px solid var(--ink);
+      border-radius: 6px; padding: 10px 11px 10px; color: var(--ink); font-family: inherit; cursor: pointer;
+      margin-bottom: 8px; box-shadow: var(--shadow-sm); transition: transform .1s, box-shadow .1s, background .15s, opacity .2s;
+    }
+    .vote-opt:last-child { margin-bottom: 0; }
+    .vote-opt:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
+    .vote-opt:disabled { cursor: default; box-shadow: none; transform: none; }
+    .vo-name { grid-area: name; font-size: 14px; font-weight: 700; word-break: break-word; }
+    .vo-pct { grid-area: pct; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 600; color: var(--ink-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .vo-bar { grid-area: bar; height: 8px; border-radius: 2px; background: var(--paper-3); border: 1px solid var(--ink); overflow: hidden; display: block; }
+    .vo-bar i { display: block; height: 100%; width: 0; background: var(--navy); transition: width .8s cubic-bezier(.2,.8,.2,1); }
+    .vote-opt.voted { background: #fdf6e2; border-color: var(--ink); box-shadow: 2px 2px 0 var(--crimson); }
+    .vote-opt.voted .vo-bar i { background: var(--crimson); }
+    .vote-opt.voted .vo-name::after { content: " [VOTED]"; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--crimson); font-weight: 700; }
+    .vote-opt.winner { background: var(--gold-light); border-color: var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+    .vote-opt.winner .vo-bar i { background: var(--crimson); }
+    .vote-opt.winner .vo-name::after { content: " ★ WINNER"; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--crimson-dark); font-weight: 700; }
+    .vote-opt.dim { opacity: .58; }
+
+    .vote-embed { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 26px 20px; gap: 6px; margin-bottom: 14px; }
+    .ve-ic { font-size: 34px; }
+    .vote-embed h3 { margin: 6px 0 0; font-family: 'Fraunces', serif; font-size: 20px; font-weight: 900; }
+    .vote-embed p { margin: 0 0 12px; font-size: 13px; color: var(--ink-muted); }
+    .vote-embed .btn { width: 100%; }
+
+    .steps { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .step { display: flex; gap: 12px; padding: 13px 14px; }
+    .step-num { flex: none; width: 28px; height: 28px; border-radius: 5px; background: var(--gold); border: 2px solid var(--ink); display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 13px; color: var(--ink); box-shadow: 1.5px 1.5px 0 var(--ink); }
+    .step h3 { margin: 0 0 2px; font-family: 'Fraunces', serif; font-size: 16px; font-weight: 900; }
+    .step p { margin: 0; font-size: 12.5px; color: var(--ink-muted); }
+
+    .rules-card, .timeline-card { padding: 16px; margin-bottom: 14px; }
+    .rules-card h3, .timeline-card h3 { margin: 0 0 10px; font-family: 'Fraunces', serif; font-size: 19px; font-weight: 900; border-bottom: 1.5px dashed rgba(25,24,21,.25); padding-bottom: 6px; }
+    .rules-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+    .rules-list li { display: flex; gap: 10px; font-size: 13px; color: var(--ink-muted); }
+    .rnum { flex: none; width: 20px; height: 20px; border-radius: 4px; background: var(--paper-3); border: 1.5px solid var(--ink); font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 700; color: var(--ink); display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+
+    .tl { display: flex; flex-direction: column; }
+    .tl-item { position: relative; display: flex; gap: 12px; padding: 0 0 16px 0; }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-item::before { content: ""; position: absolute; left: 5px; top: 14px; bottom: 0; width: 2px; background: rgba(25,24,21,.18); }
+    .tl-item:last-child::before { display: none; }
+    .tl-dot { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--paper-3); border: 2px solid var(--ink); margin-top: 3px; position: relative; z-index: 1; }
+    .tl-item.active .tl-dot { background: var(--crimson); }
+    .tl-item.done .tl-dot { background: var(--navy); }
+    .tl-item.active b { color: var(--crimson); }
+    .tl-item b { font-size: 13.5px; display: block; font-family: 'Fraunces', serif; }
+    .tl-item small { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--ink-faint); }
+
+    .tip { position: relative; margin: 0 0 16px; padding: 14px 16px; font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: 14px; color: var(--ink); background: #fdf6e2; border: 2px dashed var(--ink); border-radius: 6px; box-shadow: var(--shadow-sm); }
+    .signoff { text-align: right; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--ink-muted); padding: 2px 4px 8px; }
+    .signoff b { color: var(--ink); }
+
+    .book-stage { perspective: 1500px; perspective-origin: 50% 35%; padding: 26px 12px 22px; display: flex; justify-content: center; }
+    .book { position: relative; width: min(230px, 60vw); aspect-ratio: .72; transform-style: preserve-3d; transform: rotateY(-16deg) rotateX(6deg); transition: transform .85s cubic-bezier(.2,.85,.25,1); }
+    .book.open { transform: translateX(38%) scale(.76) rotateY(-4deg) rotateX(3deg); }
+    .book-pages {
+      position: absolute; inset: 0; border-radius: 3px 8px 8px 3px;
+      background:
+        linear-gradient(90deg, transparent 28px, rgba(155,44,44,.22) 28px, rgba(155,44,44,.22) 29.5px, transparent 29.5px),
+        repeating-linear-gradient(to bottom, transparent 0 21px, rgba(31,48,61,.11) 21px 22px),
+        #faf6ec;
+      border: 2px solid var(--ink); box-shadow: inset 10px 0 18px -10px rgba(25,24,21,.4), 5px 6px 0 rgba(25,24,21,.85);
+      transform-style: preserve-3d;
+    }
+    .book-pages::after { content: ""; position: absolute; top: 2px; bottom: 2px; right: 0; width: 4px; background: repeating-linear-gradient(to bottom, #d8cfbb 0 1px, transparent 1px 3px); border-radius: 0 6px 6px 0; opacity: .85; pointer-events: none; }
+    .page {
+      position: absolute; inset: 0; padding: 18px 15px 14px 34px; display: flex; flex-direction: column;
+      transform-origin: left center; transition: transform .34s cubic-bezier(.4,0,.2,1), opacity .25s ease;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden;
+      border-radius: 2px 6px 6px 2px; color: var(--ink);
+    }
+    .page-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 8.5px; font-weight: 700; letter-spacing: .16em; color: var(--crimson); margin-bottom: 4px; }
+    .page-title { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 900; letter-spacing: -.02em; line-height: 1.05; color: var(--ink); }
+    .page-title em { font-style: italic; color: var(--crimson); }
+    .page-rule { width: 36px; height: 3px; background: var(--crimson); margin: 7px 0 10px; }
+    .page-body { flex: 1; display: flex; flex-direction: column; }
+    .page-lead { font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--navy); margin-bottom: 4px; }
+    .page-text { font-size: 11.5px; color: var(--ink-muted); line-height: 1.45; margin: 0 0 10px; }
+    .page-stats { display: flex; gap: 6px; margin-top: auto; }
+    .page-stats > div { flex: 1; text-align: center; background: #f3ebd8; border: 1.5px solid var(--ink); border-radius: 4px; padding: 6px 2px; }
+    .page-stats b { display: block; font-family: 'Fraunces', serif; font-size: 16px; color: var(--crimson); }
+    .page-stats small { font-family: 'IBM Plex Mono', monospace; font-size: 7.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); }
+    .page-foot { margin-top: auto; font-family: 'IBM Plex Mono', monospace; font-size: 8px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); text-align: center; padding-top: 8px; }
+
+    .skeleton-lines { display: flex; flex-direction: column; gap: 8px; margin: 6px 0 10px; }
+    .skeleton-lines i { height: 8px; border-radius: 2px; background: repeating-linear-gradient(45deg, #dfd5c0 0 6px, #ebe3d0 6px 12px); }
+    .skeleton-lines i:nth-child(1) { width: 92%; }
+    .skeleton-lines i:nth-child(2) { width: 78%; }
+    .skeleton-lines i:nth-child(3) { width: 85%; }
+    .skeleton-lines i:nth-child(4) { width: 60%; }
+
+    .winner-list { flex: 1; display: flex; flex-direction: column; gap: 8px; margin-top: 2px; overflow: hidden; }
+    .winner-row { background: #f5edd9; border: 1.5px solid var(--ink); border-radius: 4px; padding: 7px 8px; box-shadow: 1.5px 1.5px 0 var(--ink); }
+    .w-cat { font-family: 'IBM Plex Mono', monospace; font-size: 7.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--crimson); margin-bottom: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .w-name { font-family: 'Fraunces', serif; font-size: 14px; font-weight: 900; color: var(--ink); line-height: 1.15; word-break: break-word; }
+    .w-note { font-size: 9.5px; font-style: italic; color: var(--ink-muted); margin-top: 1px; line-height: 1.3; }
+    .page-sign { margin-top: 10px; font-size: 11px; color: var(--ink-muted); line-height: 1.45; }
+    .page-sign b { color: var(--ink); font-family: 'Fraunces', serif; }
+
+    .book-cover { position: absolute; inset: 0; transform-origin: left center; transform-style: preserve-3d; cursor: pointer; transition: transform 1s cubic-bezier(.25,.9,.3,1); border-radius: 3px 8px 8px 3px; transform: translateZ(1.5px); }
+    .book.open .book-cover { transform: rotateY(-158deg); }
+    .cover-face { position: absolute; inset: 0; border-radius: 3px 8px 8px 3px; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
+    .cover-front {
+      background: linear-gradient(145deg, #8f2929 0%, #701d1d 55%, #541616 100%);
+      border: 2px solid var(--ink); box-shadow: 5px 6px 0 var(--ink), inset 0 0 0 1px rgba(217,164,65,.3);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cover-front::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: linear-gradient(90deg, rgba(0,0,0,.45), rgba(0,0,0,0)); }
+    .cover-frame { position: relative; z-index: 1; text-align: center; padding: 16px 12px; border: 1.5px solid var(--gold); border-radius: 3px; width: calc(100% - 28px); height: calc(100% - 28px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
+    .cover-star { color: var(--gold); font-size: 15px; }
+    .cover-small { font-family: 'IBM Plex Mono', monospace; font-size: 8.5px; letter-spacing: .22em; color: var(--gold-light); font-weight: 700; }
+    .cover-big { font-family: 'Fraunces', Georgia, serif; font-size: clamp(23px, 7.2vw, 30px); font-weight: 900; letter-spacing: .05em; color: #fdf3d7; }
+    .cover-year { font-family: 'IBM Plex Mono', monospace; font-size: 22px; font-weight: 700; color: var(--gold); letter-spacing: .12em; }
+    .cover-line { width: 40px; height: 1.5px; background: var(--gold); margin: 3px 0; }
+    .cover-foot { font-family: 'IBM Plex Mono', monospace; font-size: 8.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-light); font-weight: 600; }
+    .cover-tap { font-family: 'IBM Plex Mono', monospace; font-size: 8px; letter-spacing: .12em; text-transform: uppercase; color: #fdf3d7; margin-top: 5px; opacity: .85; animation: hintPulse 2.4s ease-in-out infinite; }
+    .cover-back { transform: rotateY(180deg); background: linear-gradient(160deg, #6b1b1b, #4a1212); border: 2px solid var(--ink); display: flex; align-items: center; justify-content: center; }
+    .cover-back-inner { text-align: center; padding: 20px; color: var(--gold-light); }
+    .cb-logo { font-size: 20px; }
+    .cover-back-inner p { font-family: 'IBM Plex Mono', monospace; font-size: 8.5px; letter-spacing: .16em; text-transform: uppercase; margin-top: 6px; }
+
+    .book-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 4px; }
+    .icon-pill { width: 42px; height: 36px; border-radius: 6px; background: var(--paper-2); border: 2px solid var(--ink); box-shadow: var(--shadow-sm); color: var(--ink); font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .icon-pill:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
+    .icon-pill:disabled { opacity: .35; pointer-events: none; }
+    #bookPageNum { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 700; color: var(--ink); min-width: 48px; text-align: center; }
+    .book-hint { text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-muted); margin: 12px 0 0; }
+    @keyframes hintPulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+
+    .site-foot { display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--ink-faint); padding: 24px 0 10px; letter-spacing: .03em; border-top: 1.5px dashed rgba(25,24,21,.2); margin-top: 18px; }
+
+    .bottom-nav {
+      position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(10px + env(safe-area-inset-bottom));
+      width: min(490px, calc(100% - 20px)); display: flex; align-items: stretch; padding: 5px;
+      background: var(--paper-2); border: 2px solid var(--ink); border-radius: 12px;
+      box-shadow: 4px 4px 0 var(--ink); z-index: 40;
+    }
+    .nav-indicator {
+      position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / 5);
+      border-radius: 7px; background: var(--gold); border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink);
+      transition: transform .32s cubic-bezier(.3,1.2,.4,1); transform: translateX(calc(var(--idx, 0) * 100%)); pointer-events: none;
+    }
+    .nav-btn {
+      position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      padding: 8px 2px 7px; background: none; border: none; color: var(--ink-muted);
+      font-family: 'IBM Plex Mono', monospace; font-size: 9px; font-weight: 700; letter-spacing: .03em;
+      cursor: pointer; transition: color .2s; border-radius: 7px;
+    }
+    .nav-btn svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .nav-btn.active { color: var(--ink); }
+    .nav-dot { position: absolute; top: 5px; right: calc(50% - 15px); width: 6px; height: 6px; border-radius: 50%; background: var(--crimson); border: 1px solid var(--ink); display: none; }
+    .nav-dot.show { display: block; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: calc(98px + env(safe-area-inset-bottom)); transform: translate(-50%, 14px); opacity: 0; pointer-events: none;
+      background: var(--ink); border: 2px solid var(--gold); color: #fdf6e2; padding: 10px 15px; border-radius: 6px;
+      font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; box-shadow: 3px 3px 0 var(--crimson);
+      z-index: 60; max-width: 84vw; text-align: center; transition: transform .28s cubic-bezier(.2,.9,.3,1.2), opacity .25s;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .toast.warn { border-color: var(--crimson); background: var(--crimson-dark); color: #fff3e6; }
+    .toast.info { border-color: var(--gold); background: var(--navy); color: #fdf6e2; }
+    #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 55; }
+
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; } }
+  </style>
 </head>
 <body>
-<i class="blob" style="width:260px;height:260px;background:var(--pink);top:5%;left:-80px"></i>
-<i class="blob" style="width:300px;height:300px;background:var(--sky);top:45%;right:-100px;animation-delay:-5s"></i>
-<i class="blob" style="width:240px;height:240px;background:var(--sun);bottom:5%;left:20%;animation-delay:-9s"></i>
-<div class="tick"><div id="mq"></div></div>
-<main>
-<header class="hero" id="hero">
-<span class="st" style="left:2%;top:30px">⭐</span><span class="st" style="right:3%;top:20px;animation-delay:.5s">🎓</span><span class="st" style="left:8%;bottom:30px;animation-delay:1s">💌</span><span class="st" style="right:8%;bottom:34px;animation-delay:1.5s">🏆</span><span class="st" style="left:44%;top:-6px;font-size:30px;animation-delay:2s">✨</span>
-<small>✦ ATSU COMMUNITY ANNUAL ✦</small>
-<h1 id="h1"></h1>
-<p>From old-gen repfarmers to new-gen slop posters — let's celebrate what makes Atsu… Atsu.</p>
-<p class="hand">Idea by @QUINSTER · Hosted by Angel &amp; the gang</p>
-<div class="hint">psst… the stickers are draggable 👆 (tap one!)</div>
-</header>
+  <div class="aurora" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+  <main class="app">
+    <section id="view-nominate" class="view active">
+      <header class="hero">
+        <div class="hero-art" aria-hidden="true">
+          <span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span><span class="spark s4">✦</span>
+          <svg class="hero-book" viewBox="0 0 120 104" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="pgL" x1="10" y1="20" x2="55" y2="90" gradientUnits="userSpaceOnUse"><stop stop-color="#9b2c2c"/><stop offset="1" stop-color="#741f1f"/></linearGradient>
+              <linearGradient id="pgR" x1="65" y1="20" x2="110" y2="90" gradientUnits="userSpaceOnUse"><stop stop-color="#1f303d"/><stop offset="1" stop-color="#142029"/></linearGradient>
+            </defs>
+            <path d="M60 28 C48 18 32 16 16 20 L16 80 C32 76 48 78 60 88 Z" fill="#faf6ec" stroke="#191815" stroke-width="2.5"/>
+            <path d="M60 28 C72 18 88 16 104 20 L104 80 C88 76 72 78 60 88 Z" fill="#f3ede0" stroke="#191815" stroke-width="2.5"/>
+            <path d="M84 17 L92 17 L92 40 L88 36 L84 40 Z" fill="#d9a441" stroke="#191815" stroke-width="1.8"/>
+            <path d="M26 34 C36 32 46 34 54 39" stroke="#575249" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M26 46 C36 44 46 46 54 51" stroke="#878072" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M26 58 C36 56 46 58 54 63" stroke="#878072" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M66 39 C74 34 84 32 94 34" stroke="#575249" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M66 51 C74 46 84 44 94 46" stroke="#878072" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M66 63 C74 58 84 56 94 58" stroke="#878072" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M60 28 L60 88" stroke="#191815" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="eyebrow">📖 Atsu Community Annual</div>
+        <h1 class="hero-title">Atsu User<br /><span class="grad">Yearbook 2026</span></h1>
+        <p class="hero-sub">From old-gen repfarmers to new-gen slop posters — let's celebrate what makes Atsu… Atsu.</p>
+        <div class="credits">Idea by <b>@QUINSTER</b> · Hosted by <b>Angel &amp; the gang</b></div>
+        <div id="announceBanner" class="announce-banner hidden"></div>
+        <div id="connWarn" class="conn-warn hidden">⚠️ Database not connected yet — saving locally on this device only.</div>
+        <div class="countdown-wrap" id="countdownWrap">
+          <div class="countdown-label" id="cdLabel">Nominations close in</div>
+          <div class="countdown" id="cdCountdown">
+            <div class="cd-box"><span id="cdD">00</span><small>days</small></div>
+            <div class="cd-box"><span id="cdH">00</span><small>hours</small></div>
+            <div class="cd-box"><span id="cdM">00</span><small>mins</small></div>
+            <div class="cd-box"><span id="cdS">00</span><small>secs</small></div>
+          </div>
+        </div>
+      </header>
 
-<section class="card" id="nominate">
-<span class="tag">step 1</span>
-<h2>Make a nomination ✍️</h2>
-<div>Hype up your fellow Atsumarians! Max 2 per category.</div>
-<div class="banner" id="banner" hidden>⚠️ Database not connected — nominations are only saved on this device.</div>
-<div class="count" id="count"><div><b>0</b><i>days</i></div><div><b>0</b><i>hrs</i></div><div><b>0</b><i>mins</i></div><div><b>0</b><i>secs</i></div></div>
-<div style="text-align:center;font-size:13px">until nominations close · Dec 26</div>
-<form id="f" autocomplete="off">
-<label for="cat">Category</label><select id="cat" required><option value="">Pick a category…</option></select>
-<label for="who">Username or club / group</label><input id="who" maxlength="60" placeholder="@someone" required>
-<label for="why">One-line reason</label><textarea id="why" rows="2" maxlength="140" placeholder="Why they deserve it…" required></textarea>
-<div class="cnt"><span id="n">0</span>/140</div>
-<label for="me">Your username (optional)</label><input id="me" maxlength="40" placeholder="@you">
-<div class="ticket" id="tk"><div class="c" id="tc">Category</div><div class="n" id="tn">@nominee</div><div class="r" id="tr">"Your reason will appear here…"</div><div class="hand" id="tb">— by anonymous ✦</div></div>
-<button class="btn main" id="go" type="submit">Submit nomination 📋</button>
-<button class="btn alt" id="copy" type="button">Copy formatted reply for Atsu 📎</button>
-</form>
-<h2 style="margin-top:22px">Your nominations (<span id="tot">0</span>)</h2><div id="mine"></div>
-</section>
+      <div class="section-head"><h2>Make a nomination</h2><p>Max 2 per category. Hype up your fellow Atsumarians!</p></div>
+      <div id="nomClosed" class="closed-banner hidden"></div>
 
-<section class="card" id="cats"><span class="tag">19 awards</span>
-<h2>Categories 🏅</h2><div>Tap one to start nominating.</div><div class="cats" id="chips"></div></section>
+      <form id="nomForm" class="card form-card" novalidate>
+        <div class="field"><label for="category">Category</label><div class="select-wrap"><select id="category" required></select><span class="chev">▾</span></div></div>
+        <div class="field"><label for="nominee">Username or Club / Group name</label><input id="nominee" type="text" placeholder="@username or Club name" autocomplete="off" required /></div>
+        <div class="field"><label for="reason">One-line reason why <span class="count" id="reasonCount">0/140</span></label><input id="reason" type="text" maxlength="140" placeholder="Made the year fun because…" autocomplete="off" required /></div>
+        <div class="field"><label for="nominator">Your username <span class="opt">optional</span></label><input id="nominator" type="text" placeholder="So we can give you credit" autocomplete="off" /></div>
+        <div class="ticket" id="ticket" aria-live="polite">
+          <div class="ticket-top"><span class="ticket-label">NOMINATION TICKET</span><span class="ticket-cat" id="ticketCat">Category</span></div>
+          <div class="ticket-name" id="ticketName">@nominee</div>
+          <div class="ticket-reason" id="ticketReason">"Your one-line reason will appear here…"</div>
+          <div class="ticket-foot"><span id="ticketBy">— by you</span><span class="ticket-spark">✦</span></div>
+        </div>
+        <button type="submit" class="btn primary" id="submitBtn"><span id="submitBtnText">Submit nomination</span></button>
+        <button type="button" class="btn ghost" id="copyBtn">📋 Copy formatted reply for Atsu</button>
+      </form>
 
-<section class="card" id="vote"><span class="tag">step 2</span>
-<h2>Community vote 🗳️</h2><div id="vbox"></div></section>
+      <div class="card your-noms">
+        <div class="yn-head"><h3>Your nominations</h3><span class="pill" id="nomCountPill">0</span></div>
+        <ul id="myNoms" class="nom-list"></ul>
+      </div>
+    </section>
 
-<section class="card" id="rules"><span class="tag">how it works</span>
-<h2>The plan 📌</h2>
-<ol><li><b>Nominate</b> a user or club with a one-line reason.</li><li><b>Vote</b> — the most nominated entries plus a few host picks go to a poll.</li><li><b>Results</b> — winners and honorable mentions land in the final post.</li><li><b>Yearbook</b> — yes, an actual graduation-style yearbook!</li></ol>
-<h2>Rules</h2>
-<ol><li>Max 2 users/groups per category (skip any you like).</li><li>Self-nominations are allowed, but hype up others first.</li><li>Include the name and a one-line reason.</li><li>Keep it fun and kind. Celebrate, don't roast.</li></ol>
-<div><b>Nominations</b> end Dec 26 · <b>Voting</b> Dec 26–31 · <b>Winners</b> first week of January</div>
-<p class="hand">Nominate the people who made your year better, not just the ones you see most. — Angel &amp; the gang</p></section>
+    <section id="view-categories" class="view">
+      <div class="section-head"><h2>19 categories</h2><p>Tap any category to nominate someone for it.</p></div>
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
+        <input id="catSearch" type="text" placeholder="Search categories…" autocomplete="off" />
+      </div>
+      <div id="catGrid" class="cat-grid"></div>
+      <div id="catEmpty" class="empty-note hidden">No categories match that search.</div>
+    </section>
 
-<section class="card" id="book"><span class="tag">the book</span>
-<h2>The Yearbook 📖</h2><div>Tap the book to flip through it.</div>
-<div class="bwrap"><div class="book" id="bk">
-<div class="pg p3"><div style="font-size:44px">📸</div><b style="font-size:22px">Class Photo</b><div class="hand">Winners get their pages here in January ✨</div></div>
-<div class="pg p2"><div style="font-size:44px">🏆</div><b style="font-size:22px">The Awards</b><div class="hand">19 categories. One legendary class.</div></div>
-<div class="pg p1"><div style="font-size:44px">💌</div><b style="font-size:22px">Dear Atsu…</b><div class="hand">Thanks for being the weirdest, funniest corner of the internet.</div></div>
-<div class="pg p0"><div style="font-size:12px;letter-spacing:.15em">ATSU COMMUNITY</div><div style="font-size:32px;font-weight:700;line-height:1">YEARBOOK<br>2026</div><div class="hand">Class of 2026 🎓</div></div>
-</div>
-<div class="bn"><button class="btn" id="pv" type="button">← Back</button><button class="btn alt" id="nx" type="button">Flip →</button></div></div></section>
-</main>
-<footer>📖 Atsu User Yearbook 2026 · Idea: @QUINSTER · Hosted by Angel &amp; the gang</footer>
-<nav><a href="#nominate">✍️ Nominate</a><a href="#cats">🏅 Awards</a><a href="#vote">🗳️ Vote</a><a href="#rules">📌 Rules</a><a href="#book">📖 Book</a></nav>
-<div class="toast" id="t"></div>
+    <section id="view-vote" class="view">
+      <div class="section-head"><h2>Community vote</h2><p>1 vote per category. Winner = most votes; % = share of category votes.</p></div>
+      <div id="demoBanner" class="demo-banner hidden">✨ Demo preview — sample finalists &amp; votes</div>
+      <div id="voteTools" class="vote-tools hidden"><button type="button" class="btn ghost" id="voteRefresh">↻ Refresh live results</button></div>
+      <div id="voteExternal" class="vote-embed card hidden">
+        <div class="ve-ic">🗳️</div><h3>Community poll is live</h3><p>Voting runs through December 31. Tap below to cast your votes.</p>
+        <a id="voteEmbedLink" href="#" target="_blank" rel="noopener" class="btn primary">Open the voting poll ↗</a>
+      </div>
+      <div id="voteLocked" class="locked card hidden">
+        <div class="lock-ic" id="voteLockIcon">🔒</div>
+        <h3 id="voteLockedTitle">Voting opens December 26</h3>
+        <p id="voteLockedText">Top nominations become finalists. The poll runs Dec 26–31.</p>
+        <div class="locked-pill">DEC 26 – 31</div>
+      </div>
+      <div id="voteList" class="vote-list hidden"></div>
+    </section>
 
-<script>
-/* ===== EDIT THESE ===== */
-const CFG={
-  SUPABASE_URL:"",      // e.g. https://abcd1234.supabase.co
-  SUPABASE_KEY:"",      // the "anon public" key
-  POLL_URL:"",          // link to your voting poll
-  DEADLINE:"2026-12-26T23:59:59-06:00",
-  VOTE_OPEN:"2026-12-26T00:00:00-06:00",
-  VOTE_CLOSE:"2026-12-31T23:59:59-06:00"
-};
-const CATEGORIES=["Most Active","Best Poster","Funniest","Best Rep Farmer","Slop Poster of the Year","Most Helpful","Best Club / Group","Most Wholesome","Best Newcomer","Best Writer","Best Artist","Best Reviewer","Hottest Take","Most Likely to Stay Up Till 4AM","Best Profile","Best Dressed (Avatar)","Biggest Hype Person","Unsung Hero","Most Iconic"];
-/* ====================== */
-const $=id=>document.getElementById(id),KEY="atsu_noms_2026";
-let mine=[];try{mine=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mine))}catch(e){}};
-const live=!!(CFG.SUPABASE_URL&&CFG.SUPABASE_KEY);
-$("banner").hidden=live;
-$("mq").textContent=("✦ NOMINATIONS ARE OPEN ✦ HYPE YOUR FAVORITE ATSUMARIANS ✦ CLASS OF 2026 ✦ ").repeat(8);
+    <section id="view-rules" class="view">
+      <div class="section-head"><h2>How it works</h2><p>Now let's flip through the pages and put together the official Atsumaru 2026 Yearbook!</p></div>
+      <ol class="steps">
+        <li class="step card stagger-item" style="--i:0"><span class="step-num">1</span><div><h3>Nominate</h3><p>Pick a username (or club/group), a category, and a one-line reason why.</p></div></li>
+        <li class="step card stagger-item" style="--i:1"><span class="step-num">2</span><div><h3>Vote</h3><p>The most nominated entries and a few host picks go into a community poll.</p></div></li>
+        <li class="step card stagger-item" style="--i:2"><span class="step-num">3</span><div><h3>Results</h3><p>Winners are announced in the final Yearbook post, along with honorable mentions.</p></div></li>
+        <li class="step card stagger-item" style="--i:3"><span class="step-num">4</span><div><h3>Yearbook</h3><p>Yes — an actual graduation-style yearbook, not just text in a post.</p></div></li>
+      </ol>
+      <div class="card rules-card">
+        <h3>Rules</h3>
+        <ul class="rules-list">
+          <li><span class="rnum">1</span><span>Max <b>2 users/groups per category</b> (skip any you like).</span></li>
+          <li><span class="rnum">2</span><span>Self-nominations allowed — but hype up your fellow Atsumarians instead!</span></li>
+          <li><span class="rnum">3</span><span>Include the username/group name and a one-line reason.</span></li>
+          <li><span class="rnum">4</span><span>Keep it fun and respectful. Celebrate the community — don't roast too hard.</span></li>
+        </ul>
+      </div>
+      <div class="card timeline-card">
+        <h3>Timeline</h3>
+        <div class="tl">
+          <div class="tl-item" data-phase="nominations"><span class="tl-dot"></span><div><b>Nominations</b><small>End on December 26</small></div></div>
+          <div class="tl-item" data-phase="voting"><span class="tl-dot"></span><div><b>Voting</b><small>December 26 – 31</small></div></div>
+          <div class="tl-item" data-phase="results"><span class="tl-dot"></span><div><b>Winners</b><small>Announced the first week of January</small></div></div>
+        </div>
+      </div>
+      <blockquote class="tip">Nominate the users and clubs that actually made your year on the site more fun, not just the ones you see the most.</blockquote>
+      <div class="signoff">Sincerely,<br /><b>Angel and the gang</b></div>
+    </section>
 
-/* title letters */
-let d=0;[["Atsu "],["User "],["Yearbook",1],[" 2026"]].forEach(([t,h])=>{
-  const w=document.createElement("span");w.className="w"+(h?" hl":"");
-  [...t].forEach(c=>{const l=document.createElement("span");l.className="l";l.textContent=c===" "?"\u00a0":c;l.style.animationDelay=(d++*60+200)+"ms";w.append(l)});
-  $("h1").append(w);
-});
+    <section id="view-book" class="view">
+      <div class="section-head"><h2>The Yearbook</h2><p>An actual graduation-style yearbook. Tap to open it.</p></div>
+      <div class="book-stage">
+        <div class="book" id="book">
+          <div class="book-pages"><div class="page" id="bookPage"></div></div>
+          <div class="book-cover" id="bookCover">
+            <div class="cover-face cover-front">
+              <div class="cover-frame">
+                <div class="cover-star">✦</div><div class="cover-small">ATSU COMMUNITY</div>
+                <div class="cover-big">YEARBOOK</div><div class="cover-year">2026</div>
+                <div class="cover-line"></div><div class="cover-foot">Class of 2026</div>
+                <div class="cover-tap">Tap to open ✨</div>
+              </div>
+            </div>
+            <div class="cover-face cover-back"><div class="cover-back-inner"><div class="cb-logo">📖</div><p>Property of the Atsu Community</p></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="book-controls hidden" id="bookControls">
+        <button type="button" class="icon-pill" id="bookPrev" aria-label="Previous page">←</button>
+        <span id="bookPageNum">1 / 2</span>
+        <button type="button" class="icon-pill" id="bookNext" aria-label="Next page">→</button>
+      </div>
+      <p class="book-hint" id="bookHint">Tap the book to open it ✨</p>
+    </section>
 
-/* categories */
-CATEGORIES.forEach((c,i)=>{
-  $("cat").add(new Option(c,c));
-  const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=c;b.style.setProperty("--i",i);
-  b.style.background=["var(--sun)","var(--mint)","var(--sky)","var(--pink)"][i%4];
-  b.onclick=()=>{$("cat").value=c;prev();confetti(b,6);$("nominate").scrollIntoView();setTimeout(()=>$("who").focus({preventScroll:true}),500)};
-  $("chips").append(b);
-});
+    <footer class="site-foot">
+      <span>📖 Atsu User Yearbook 2026</span>
+      <span>Idea: @QUINSTER · Hosted by Angel &amp; the gang</span>
+      <span id="connStatus"></span>
+    </footer>
+  </main>
 
-/* helpers */
-function toast(m){const t=$("t");t.textContent=m;t.classList.add("show");clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove("show"),2800)}
-function confetti(from,n=26){
-  const r=from?from.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0};
-  for(let i=0;i<n;i++){const s=document.createElement("span");s.className="fx";s.textContent=["⭐","🎓","💖","🏆","✨","📖","🎉"][i%7];
-    s.style.left=r.left+r.width/2+"px";s.style.top=r.top+r.height/2+"px";s.style.fontSize=18+Math.random()*18+"px";
-    s.style.setProperty("--dx",(Math.random()-.5)*360+"px");s.style.setProperty("--dy",(Math.random()*-260-40)+"px");s.style.setProperty("--rot",Math.random()*720-360+"deg");
-    document.body.append(s);setTimeout(()=>s.remove(),1900)}
-}
-function prev(){
-  $("tc").textContent=$("cat").value||"Category";
-  $("tn").textContent=$("who").value||"@nominee";
-  $("tr").textContent='"'+($("why").value||"Your reason will appear here…")+'"';
-  $("tb").textContent="— by "+($("me").value||"anonymous")+" ✦";
-  $("n").textContent=$("why").value.length;
-}
-["cat","who","why","me"].forEach(i=>$(i).addEventListener("input",prev));
-function render(){
-  $("tot").textContent=mine.length;const box=$("mine");box.textContent="";
-  if(!mine.length){box.textContent="Nothing yet — your first nomination lands here 👀";return}
-  mine.forEach(m=>{const e=document.createElement("div");e.className="nom";const b=document.createElement("b");b.textContent=m.category;e.append(b," · "+m.nominee+" — "+m.reason);box.append(e)});
-}
+  <nav class="bottom-nav" aria-label="Primary">
+    <div class="nav-indicator" id="navIndicator"></div>
+    <button type="button" class="nav-btn active" data-tab="nominate" aria-label="Nominate">
+      <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Nominate</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="categories" aria-label="Categories">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Categories</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="vote" aria-label="Vote">
+      <span class="nav-dot" id="voteDot"></span>
+      <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Vote</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="rules" aria-label="Rules">
+      <svg viewBox="0 0 24 24"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg><span>Rules</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="book" aria-label="Yearbook">
+      <svg viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>Book</span>
+    </button>
+  </nav>
 
-/* submit */
-$("f").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const n={category:$("cat").value,nominee:$("who").value.trim(),reason:$("why").value.trim(),nominator:$("me").value.trim()||null};
-  if(!n.category||!n.nominee||!n.reason)return;
-  if(mine.filter(m=>m.category===n.category).length>=2)return toast("Max 2 nominations per category 🙈");
-  $("go").disabled=true;
-  try{
-    if(live){const r=await fetch(CFG.SUPABASE_URL+"/rest/v1/nominations",{method:"POST",headers:{apikey:CFG.SUPABASE_KEY,Authorization:"Bearer "+CFG.SUPABASE_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(n)});if(!r.ok)throw new Error(r.status)}
-    mine.push(n);save();
-    $("tk").classList.add("fly");confetti($("go"));
-    toast(live?"Nomination sent! 🎉":"Saved on this device 📌");
-    setTimeout(()=>{$("tk").classList.remove("fly");$("who").value=$("why").value="";prev();render()},900);
-  }catch(err){toast("Couldn't send it — try again in a sec 😢")}
-  $("go").disabled=false;
-});
-$("copy").onclick=async()=>{
-  if(!mine.length)return toast("Add a nomination first ✍️");
-  const t="📖 Atsu User Yearbook 2026 — my nominations\n\n"+mine.map(m=>"🏅 "+m.category+": "+m.nominee+" — "+m.reason).join("\n");
-  try{await navigator.clipboard.writeText(t);toast("Copied! Paste it on Atsu 📎");confetti($("copy"),12)}catch(e){toast("Couldn't copy — select it manually")}
-};
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <canvas id="fx"></canvas>
 
-/* countdown + vote state */
-let last=[];
-function tick(){
-  const left=Math.max(0,new Date(CFG.DEADLINE)-Date.now()),v=[Math.floor(left/864e5),Math.floor(left/36e5)%24,Math.floor(left/6e4)%60,Math.floor(left/1e3)%60];
-  document.querySelectorAll("#count b").forEach((b,i)=>{if(last[i]!==v[i]){b.textContent=String(v[i]).padStart(2,"0");if(last.length){b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")}}});last=v;
-  const now=Date.now(),open=now>=new Date(CFG.VOTE_OPEN),closed=now>new Date(CFG.VOTE_CLOSE),vb=$("vbox");
-  const html=closed?'<div class="locked"><div class="e">🏁</div><br><b>Voting is closed</b><br>Winners coming in the first week of January!</div>'
-   :open?'<div class="locked"><div class="e">🔥</div><br><b>The poll is live!</b><br>Voting runs through Dec 31.</div>'
-   :'<div class="locked"><div class="e">🔒</div><br><b>Voting opens December 26</b><br>Top nominations become finalists. Poll: Dec 26–31.</div>';
-  if(vb.dataset.s!==html){vb.dataset.s=html;vb.innerHTML=html;
-    if(open&&!closed&&CFG.POLL_URL){const a=document.createElement("a");a.className="btn alt";a.href=CFG.POLL_URL;a.target="_blank";a.rel="noopener";a.textContent="Open the voting poll ↗";vb.append(a)}}
-}
+  <script>
+    const CATEGORIES = [
+      { name: "Most NPC", emoji: "🫥", desc: "Blends into the background… yet is somehow always there." },
+      { name: "Best Comment / Commentor", emoji: "💬", desc: "Drops absolute bangers in the replies." },
+      { name: "Most Charitable Person (giveaways)", emoji: "🎁", desc: "Gives more than they take. Community Santa." },
+      { name: "Nicest Member / Golden Retriever Energy", emoji: "🐕", desc: "Pure sunshine. Would share their last rep." },
+      { name: "Teacher's Pet (Mod)", emoji: "🍎", desc: "Besties with the mods. Probably has a hall pass." },
+      { name: "Most Likely to Be the Main Character / Survive an Isekai", emoji: "⚔️", desc: "Plot armor thicker than the site's terms." },
+      { name: "Most Likely to Be the Villain / Villainess", emoji: "😈", desc: "Chaotic energy. The final boss of the reply section." },
+      { name: "Gooner Supreme", emoji: "🌶️", desc: "No comment. (Respectfully.)" },
+      { name: "Most Artistic / Creative", emoji: "🎨", desc: "Turns posts into art. Built different." },
+      { name: "Class Clown", emoji: "🤡", desc: "Here for a good time and a laugh." },
+      { name: "Best Siblings", emoji: "👯", desc: "Sibling duo(s) that run the site together." },
+      { name: 'Always Online ("Does This Person Sleep?")', emoji: "🕒", desc: "3AM? Online. 4AM? Still online." },
+      { name: "Best Duo", emoji: "🤝", desc: "Two accounts, one brain cell. Iconic." },
+      { name: "Best Couple", emoji: "💞", desc: "The community's favorite ship." },
+      { name: "Best Dressed (Best Profile/Aesthetic)", emoji: "✨", desc: "Profile looks like a museum piece." },
+      { name: "Bookworm Supreme", emoji: "📚", desc: "Ask them anything niche and they'll answer." },
+      { name: "Best Reviewer / Critic", emoji: "📝", desc: "Reads everything, reviews it better." },
+      { name: "Best Club / Group", emoji: "🏛️", desc: "The club that made the site more fun." },
+      { name: "Best Niche Club", emoji: "🧩", desc: "Small, weird, and deeply beloved." }
+    ];
 
-/* flipbook */
-const pgs=[...document.querySelectorAll(".pg")];let fl=0;
-pgs.forEach((p,i)=>p.style.zIndex=pgs.length-i);
-function flip(dir){fl=Math.max(0,Math.min(pgs.length,fl+dir));pgs.forEach((p,i)=>p.classList.toggle("out",i<fl));if(fl===pgs.length){toast("That's the last page 📖");}}
-$("nx").onclick=()=>flip(1);$("pv").onclick=()=>flip(-1);$("bk").onclick=()=>flip(fl>=pgs.length-0?-pgs.length:1);
+    const DEMO_FINALISTS = [
+      { category: "Most NPC", options: [{ name: "@background_character", votes: 24 }, { name: "@silent_lurker", votes: 17 }, { name: "@npc_prime", votes: 31 }] },
+      { category: "Best Comment / Commentor", options: [{ name: "@reply_goblin", votes: 28 }, { name: "@one_liner_king", votes: 22 }, { name: "@thread_reviver", votes: 19 }] },
+      { category: 'Always Online ("Does This Person Sleep?")', options: [{ name: "@3am_regular", votes: 35 }, { name: "@never_offline", votes: 26 }, { name: "@night_shift", votes: 12 }] },
+      { category: "Best Duo", options: [{ name: "@salt_and_pepper", votes: 21 }, { name: "@ping_and_pong", votes: 18 }, { name: "@bread_and_butter", votes: 27 }] }
+    ];
 
-/* scroll reveal */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("show");e.target.querySelector(".cats")?.classList.add("show");if(e.target.id==="cats")$("chips").classList.add("show");io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll(".card").forEach(c=>io.observe(c));
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const DEMO = new URLSearchParams(location.search).get('demo') === '1';
 
-/* 3D tilt on cards (mouse/pen) */
-document.querySelectorAll(".card").forEach(c=>{
-  c.addEventListener("pointermove",e=>{if(e.pointerType==="touch"||!c.classList.contains("show"))return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.classList.add("tilt");c.style.transform=`perspective(900px) rotateY(${x*5}deg) rotateX(${-y*5}deg)`});
-  c.addEventListener("pointerleave",()=>{c.classList.remove("tilt");c.style.transform=""});
-});
+    const cfg = window.ATSU_CONFIG || {};
+    const SB_URL = (cfg.SUPABASE_URL || '').trim();
+    const SB_KEY = (cfg.SUPABASE_ANON_KEY || '').trim();
+    const HAS_SB = !!(SB_URL && SB_KEY && !SB_URL.includes('PASTE') && !SB_KEY.includes('PASTE') && window.supabase);
+    const sb = HAS_SB ? window.supabase.createClient(SB_URL, SB_KEY) : null;
 
-/* draggable stickers */
-document.querySelectorAll(".st").forEach(s=>{
-  let sx,sy,ox,oy,moved;
-  s.addEventListener("pointerdown",e=>{s.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;ox=s.offsetLeft;oy=s.offsetTop;moved=false;s.classList.add("drag")});
-  s.addEventListener("pointermove",e=>{if(!s.classList.contains("drag"))return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;s.style.left=ox+dx+"px";s.style.top=oy+dy+"px";s.style.right="auto";s.style.bottom="auto"});
-  s.addEventListener("pointerup",()=>{s.classList.remove("drag");if(!moved){s.classList.add("spin");confetti(s,8);setTimeout(()=>s.classList.remove("spin"),700)}});
-});
+    let settings = { phase: 'auto', nom_end: '2026-12-26T23:59:59Z', vote_end: '2026-12-31T23:59:59Z', vote_url: null, announcement: null };
+    let nominations = [];
+    let voteData = null;
+    let myVotes = {};
+    let yearbook = [];
+    let currentTab = 'nominate';
+    let lastPhase = null;
+    let cdInit = false;
 
-/* sparkle trail */
-let lt=0;addEventListener("pointermove",e=>{const n=Date.now();if(n-lt<70)return;lt=n;const s=document.createElement("span");s.className="sp";s.textContent="✦";s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";s.style.color=["#ff7aa8","#ffd34d","#7fe0b8","#8ec5ff"][n%4];document.body.append(s);setTimeout(()=>s.remove(),800)});
+    function getToken() {
+      let t = localStorage.getItem('atsu_voter_token');
+      if (!t) {
+        t = crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2, 10);
+        localStorage.setItem('atsu_voter_token', t);
+      }
+      return t;
+    }
 
-/* button ripple */
-document.addEventListener("pointerdown",e=>{const b=e.target.closest(".btn");if(!b)return;const r=b.getBoundingClientRect(),s=document.createElement("span");s.className="rp";const z=Math.max(r.width,r.height)/2;s.style.cssText=`width:${z}px;height:${z}px;left:${e.clientX-r.left-z/2}px;top:${e.clientY-r.top-z/2}px`;b.append(s);setTimeout(()=>s.remove(),600)});
+    let toastTimer = null;
+    function toast(msg, type) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.className = 'toast show ' + (type || '');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
 
-render();prev();tick();setInterval(tick,1000);
-</script>
+    const fxCanvas = $('fx');
+    const fxCtx = fxCanvas.getContext('2d');
+    let dpr = Math.min(devicePixelRatio || 1, 2), particles = [], fxRaf = null;
+    const FX_COLORS = ['#9b2c2c', '#1f303d', '#d9a441', '#2d5a43', '#191815'];
+
+    function resizeFx() {
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      fxCanvas.width = Math.floor(innerWidth * dpr);
+      fxCanvas.height = Math.floor(innerHeight * dpr);
+      fxCanvas.style.width = innerWidth + 'px';
+      fxCanvas.style.height = innerHeight + 'px';
+    }
+    resizeFx();
+    addEventListener('resize', resizeFx);
+
+    function burst(x, y, count) {
+      if (REDUCED) return;
+      count = count || 70;
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 2 + Math.random() * 7;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed * (0.6 + Math.random()),
+          vy: Math.sin(angle) * speed - (3 + Math.random() * 3),
+          g: 0.14 + Math.random() * 0.1,
+          w: 5 + Math.random() * 5, h: 4 + Math.random() * 5,
+          rot: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 0.3,
+          life: 1, decay: 0.008 + Math.random() * 0.008,
+          color: FX_COLORS[Math.floor(Math.random() * FX_COLORS.length)],
+          round: Math.random() > 0.5
+        });
+      }
+      if (!fxRaf) fxRaf = requestAnimationFrame(loopFx);
+    }
+
+    function loopFx() {
+      fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      fxCtx.clearRect(0, 0, innerWidth, innerHeight);
+      particles = particles.filter((p) => p.life > 0);
+      for (const p of particles) {
+        p.vy += p.g; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= p.decay;
+        fxCtx.save(); fxCtx.globalAlpha = Math.max(p.life, 0); fxCtx.translate(p.x, p.y); fxCtx.rotate(p.rot); fxCtx.fillStyle = p.color;
+        if (p.round) { fxCtx.beginPath(); fxCtx.arc(0, 0, p.w / 2, 0, Math.PI * 2); fxCtx.fill(); }
+        else fxCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        fxCtx.restore();
+      }
+      if (particles.length) fxRaf = requestAnimationFrame(loopFx);
+      else { fxRaf = null; fxCtx.clearRect(0, 0, innerWidth, innerHeight); }
+    }
+
+    function getPhase() {
+      if (settings.phase && settings.phase !== 'auto') return settings.phase;
+      const now = Date.now(), n = new Date(settings.nom_end).getTime(), v = new Date(settings.vote_end).getTime();
+      if (now < n) return 'nominations';
+      if (now < v) return 'voting';
+      return 'results';
+    }
+
+    function setCd(id, val) {
+      const el = $(id); if (!el) return;
+      if (el.textContent !== val) {
+        el.textContent = val;
+        if (cdInit) { const b = el.closest('.cd-box'); if (b) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); } }
+      }
+    }
+
+    function tickCountdown() {
+      const phase = getPhase();
+      if (phase !== lastPhase) { lastPhase = phase; updatePhaseUI(phase); if (currentTab === 'vote') renderVote(); }
+      const cdWrap = $('countdownWrap'); if (!cdWrap) return;
+      const label = $('cdLabel'), cd = $('cdCountdown');
+      if (phase === 'results') { label.textContent = 'Winners announced — check the Yearbook 🎉'; cd.style.display = 'none'; cdInit = true; return; }
+      cd.style.display = '';
+      const target = new Date(phase === 'nominations' ? settings.nom_end : settings.vote_end).getTime();
+      label.textContent = phase === 'nominations' ? 'Nominations close in' : 'Voting closes in';
+      const diff = Math.max(0, target - Date.now());
+      setCd('cdD', String(Math.floor(diff / 864e5)).padStart(2, '0'));
+      setCd('cdH', String(Math.floor(diff % 864e5 / 36e5)).padStart(2, '0'));
+      setCd('cdM', String(Math.floor(diff % 36e5 / 6e4)).padStart(2, '0'));
+      setCd('cdS', String(Math.floor(diff % 6e4 / 1e3)).padStart(2, '0'));
+      cdInit = true;
+    }
+
+    function updatePhaseUI(phase) {
+      const order = { nominations: 0, voting: 1, results: 2 };
+      document.querySelectorAll('.tl-item').forEach((el) => {
+        const p = el.dataset.phase;
+        el.classList.toggle('active', p === phase);
+        el.classList.toggle('done', order[p] < order[phase]);
+      });
+      $('voteDot').classList.toggle('show', phase === 'voting');
+      updateNomWindowUI(phase);
+    }
+
+    function updateNomWindowUI(phase) {
+      const open = phase === 'nominations' || (phase === 'auto' && Date.now() < new Date(settings.nom_end).getTime());
+      const form = $('nomForm'), closed = $('nomClosed');
+      if (open) {
+        form.classList.remove('disabled');
+        closed.classList.add('hidden');
+        $('submitBtn').disabled = false;
+      } else {
+        form.classList.add('disabled');
+        closed.classList.remove('hidden');
+        closed.textContent = phase === 'results'
+          ? 'Nominations & voting have ended — winners are in the Book tab.'
+          : 'Nominations are closed — voting is live in the Vote tab.';
+      }
+    }
+
+    const TABS = ['nominate', 'categories', 'vote', 'rules', 'book'];
+    function switchTab(tab, skipScroll) {
+      if (!TABS.includes(tab)) return;
+      currentTab = tab;
+      TABS.forEach((t) => {
+        $('view-' + t).classList.toggle('active', t === tab);
+        document.querySelector('.nav-btn[data-tab="' + t + '"]').classList.toggle('active', t === tab);
+      });
+      $('navIndicator').style.setProperty('--idx', TABS.indexOf(tab));
+      if (tab === 'categories') updateCatBadges();
+      if (tab === 'vote') loadVoteData().then(renderVote);
+      if (tab === 'book') { buildBookPages(); renderBookPage(); }
+      if (!skipScroll) scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.nav-btn').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+    function buildCategorySelect() {
+      const sel = $('category');
+      sel.innerHTML = '<option value="">Select a category…</option>';
+      CATEGORIES.forEach((c) => {
+        const o = document.createElement('option');
+        o.value = c.name; o.textContent = c.name;
+        sel.appendChild(o);
+      });
+    }
+
+    function renderCatGrid() {
+      $('catGrid').innerHTML = CATEGORIES.map((c, i) =>
+        '<button type="button" class="cat-card" data-cat="' + esc(c.name) + '" style="--i:' + i + '">' +
+          '<span class="cat-emoji">' + c.emoji + '</span>' +
+          '<span class="cat-body"><span class="cat-name">' + esc(c.name) + '</span><span class="cat-desc">' + esc(c.desc) + '</span></span>' +
+          '<span class="cat-meta"><span class="cat-pick" data-pick="' + esc(c.name) + '" hidden></span><span class="cat-arrow">›</span></span>' +
+        '</button>'
+      ).join('');
+      document.querySelectorAll('.cat-card').forEach((b) => b.addEventListener('click', () => {
+        $('category').value = b.dataset.cat;
+        updateTicket(true);
+        switchTab('nominate');
+        setTimeout(() => { try { $('nominee').focus(); } catch (e) {} }, 350);
+      }));
+      updateCatBadges();
+    }
+
+    function updateCatBadges() {
+      document.querySelectorAll('.cat-pick').forEach((el) => {
+        const cnt = nominations.filter((n) => n.category === el.dataset.pick).length;
+        if (cnt > 0) { el.hidden = false; el.textContent = cnt >= 2 ? '2/2 FULL' : cnt + '/2'; el.classList.toggle('full', cnt >= 2); }
+        else el.hidden = true;
+      });
+    }
+
+    $('catSearch').addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase().trim(); let vis = 0;
+      document.querySelectorAll('.cat-card').forEach((card) => {
+        const m = card.textContent.toLowerCase().includes(q);
+        card.style.display = m ? '' : 'none'; if (m) vis++;
+      });
+      $('catEmpty').classList.toggle('hidden', vis !== 0);
+    });
+
+    function updateTicket(anim) {
+      const cat = $('category').value, name = $('nominee').value.trim(), reason = $('reason').value.trim(), by = $('nominator').value.trim();
+      $('ticketCat').textContent = cat || 'Category';
+      $('ticketName').textContent = name || '@nominee';
+      $('ticketReason').textContent = reason ? '"' + reason + '"' : '"Your one-line reason will appear here…"';
+      $('ticketBy').textContent = by ? '— by ' + by : '— by you';
+      if (anim) { const t = $('ticket'); t.classList.remove('bump'); void t.offsetWidth; t.classList.add('bump'); }
+    }
+
+    function updateReasonCount() {
+      const l = $('reason').value.length;
+      $('reasonCount').textContent = l + '/140';
+      $('reasonCount').classList.toggle('near', l >= 120 && l < 140);
+      $('reasonCount').classList.toggle('max', l >= 140);
+    }
+
+    $('category').addEventListener('change', () => updateTicket(true));
+    $('nominee').addEventListener('input', () => updateTicket(false));
+    $('reason').addEventListener('input', () => { updateReasonCount(); updateTicket(false); });
+    $('nominator').addEventListener('input', () => updateTicket(false));
+
+    function renderMyNoms() {
+      const ul = $('myNoms'); $('nomCountPill').textContent = nominations.length;
+      if (!nominations.length) { ul.innerHTML = '<li class="empty-note">No nominations yet. Be the first to hype someone!</li>'; return; }
+      ul.innerHTML = nominations.map((n) =>
+        '<li class="nom-item"><div class="ni-body">' +
+          '<div class="nom-cat">' + esc(n.category) + '</div>' +
+          '<div class="nom-name">' + esc(n.nominee) + '</div>' +
+          '<div class="nom-reason">"' + esc(n.reason) + '"</div>' +
+        '</div></li>'
+      ).join('');
+    }
+
+    async function loadMyNoms() {
+      if (!HAS_SB) return;
+      const { data, error } = await sb.rpc('get_my_nominations', { p_token: getToken() });
+      if (!error && Array.isArray(data)) {
+        nominations = data.map((r) => ({ id: r.id, category: r.category, nominee: r.nominee, reason: r.reason, nominator: r.nominator }));
+        renderMyNoms();
+        updateCatBadges();
+      }
+    }
+
+    $('nomForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const category = $('category').value, nominee = $('nominee').value.trim(), reason = $('reason').value.trim(), nominator = $('nominator').value.trim();
+      if (!category || !nominee || !reason) {
+        const f = $('nomForm'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
+        toast('Please fill in category, nominee, and reason.', 'warn');
+        return;
+      }
+      if (nominations.filter((n) => n.category === category).length >= 2) {
+        toast('Max 2 nominations per category — "' + category + '" is full!', 'warn');
+        return;
+      }
+
+      const btn = $('submitBtn'); btn.disabled = true; $('submitBtnText').textContent = 'Submitting…';
+      const entry = {
+        id: String(Date.now()) + Math.random().toString(36).slice(2, 6),
+        category, nominee, reason, nominator: nominator || null
+      };
+
+      if (HAS_SB) {
+        const { error } = await sb.from('nominations')
+          .insert({ category, nominee, reason, nominator: nominator || null, voter_token: getToken() });
+        btn.disabled = false; $('submitBtnText').textContent = 'Submit nomination';
+        if (error) {
+          console.warn(error);
+          if (error.message.includes('Max 2')) toast('Max 2 nominations per category!', 'warn');
+          else if (error.message.includes('closed')) toast('Nominations are closed!', 'warn');
+          else toast('Submit failed: ' + error.message, 'warn');
+          return;
+        }
+      } else {
+        btn.disabled = false; $('submitBtnText').textContent = 'Submit nomination';
+      }
+
+      nominations.push(entry);
+      renderMyNoms();
+      updateCatBadges();
+      const r = btn.getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + r.height / 2, 80);
+      toast('Nomination submitted! 🎉', 'ok');
+      e.target.reset();
+      updateReasonCount();
+      updateTicket(true);
+    });
+
+    $('copyBtn').addEventListener('click', async () => {
+      if (!nominations.length) { toast('Nominate someone first!', 'info'); return; }
+      const text = nominations.map((n, i) =>
+        (i + 1) + '. Category: ' + n.category + '\nNominee: ' + n.nominee + '\nReason: ' + n.reason
+      ).join('\n\n');
+      try { await navigator.clipboard.writeText(text); toast('Copied! Paste it into the Atsu post 📋', 'ok'); }
+      catch (err) {
+        const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e2) {} ta.remove();
+        toast('Copied! Paste it into the Atsu post 📋', 'ok');
+      }
+    });
+
+    async function loadVoteData() {
+      if (DEMO) {
+        voteData = DEMO_FINALISTS.map((f) => ({ category: f.category, options: f.options.map((o) => ({ ...o })) }));
+        myVotes = JSON.parse(localStorage.getItem('atsu_demo_votes') || '{}');
+        return;
+      }
+      if (!HAS_SB) return;
+      const phase = getPhase();
+      if (!(phase === 'voting' || phase === 'results')) { voteData = null; return; }
+      const [{ data: finalists }, { data: counts }, { data: mine }] = await Promise.all([
+        sb.from('finalists').select('category,option_name,sort_order').order('sort_order', { ascending: true }),
+        sb.rpc('get_vote_counts'),
+        sb.rpc('get_my_votes', { p_token: getToken() })
+      ]);
+      if (!finalists || !finalists.length) { voteData = null; return; }
+      const map = {};
+      (counts || []).forEach((r) => map[r.category + '||' + r.option_name] = Number(r.votes) || 0);
+      const grouped = {};
+      finalists.forEach((f) => {
+        if (!grouped[f.category]) grouped[f.category] = [];
+        grouped[f.category].push({ name: f.option_name, votes: map[f.category + '||' + f.option_name] || 0 });
+      });
+      voteData = Object.keys(grouped).map((category) => ({ category, options: grouped[category] }));
+      const mv = {};
+      (mine || []).forEach((r) => mv[r.category] = r.option_name);
+      myVotes = mv;
+    }
+
+    function renderVote() {
+      const phase = getPhase();
+      const live = DEMO || phase === 'voting' || phase === 'results';
+      $('demoBanner').classList.toggle('hidden', !DEMO);
+      $('voteTools').classList.toggle('hidden', !(HAS_SB && live && !DEMO));
+
+      if (settings.vote_url && live && !DEMO && !voteData) {
+        $('voteLocked').classList.add('hidden'); $('voteList').classList.add('hidden');
+        $('voteExternal').classList.remove('hidden'); $('voteEmbedLink').href = settings.vote_url;
+        return;
+      }
+      $('voteExternal').classList.add('hidden');
+
+      if (!voteData || !voteData.length) {
+        $('voteList').classList.add('hidden'); $('voteLocked').classList.remove('hidden');
+        if (phase === 'results') { $('voteLockIcon').textContent = '🏆'; $('voteLockedTitle').textContent = 'Winners announced!'; $('voteLockedText').textContent = 'Head to the Book tab to flip through the Yearbook.'; }
+        else if (phase === 'voting') { $('voteLockIcon').textContent = '🗳️'; $('voteLockedTitle').textContent = 'Finalists are being tallied'; $('voteLockedText').textContent = 'Check back shortly — voting runs through Dec 31.'; }
+        else { $('voteLockIcon').textContent = '🔒'; $('voteLockedTitle').textContent = 'Voting opens December 26'; $('voteLockedText').textContent = 'Top nominations become finalists. The poll runs Dec 26–31.'; }
+        return;
+      }
+
+      $('voteLocked').classList.add('hidden'); $('voteList').classList.remove('hidden');
+
+      $('voteList').innerHTML = voteData.map((f, fi) => {
+        const total = Math.max(1, f.options.reduce((a, o) => a + o.votes, 0));
+        const myPick = myVotes[f.category];
+        const emoji = (CATEGORIES.find((c) => c.name === f.category) || { emoji: '🏆' }).emoji;
+        const opts = (phase === 'results' && !DEMO ? [...f.options].sort((a, b) => b.votes - a.votes) : f.options);
+        const maxV = Math.max(...opts.map((o) => o.votes), 0);
+        return '<div class="vote-card card" data-vcat="' + esc(f.category) + '" style="animation:riseIn .45s both;animation-delay:' + (fi * 60) + 'ms">' +
+          '<div class="vote-head"><span class="vote-emoji">' + emoji + '</span><h3>' + esc(f.category) + '</h3></div>' +
+          '<div class="vote-options">' + opts.map((o) => {
+            const pct = Math.round(o.votes / total * 100);
+            const voted = myPick === o.name;
+            const dim = myPick && !voted;
+            const win = phase === 'results' && o.votes === maxV && maxV > 0;
+            return '<button type="button" class="vote-opt ' + (voted ? 'voted ' : '') + (win ? 'winner ' : '') + (dim ? 'dim' : '') + '" data-opt="' + esc(o.name) + '" ' + (myPick || phase === 'results' ? 'disabled' : '') + '>' +
+              '<span class="vo-name">' + esc(o.name) + '</span>' +
+              '<span class="vo-pct">' + pct + '% · ' + o.votes + ' vote' + (o.votes === 1 ? '' : 's') + '</span>' +
+              '<span class="vo-bar"><i data-target="' + pct + '" style="width:0%"></i></span>' +
+            '</button>';
+          }).join('') + '</div></div>';
+      }).join('');
+
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        document.querySelectorAll('.vo-bar i').forEach((el) => el.style.width = el.dataset.target + '%');
+      }));
+      document.querySelectorAll('.vote-opt').forEach((btn) => btn.addEventListener('click', () => handleVote(btn)));
+    }
+
+    async function handleVote(btn) {
+      const card = btn.closest('.vote-card'); if (!card) return;
+      const cat = card.dataset.vcat;
+      if (myVotes[cat]) { toast('You already voted in this category.', 'info'); return; }
+      const optName = btn.dataset.opt;
+      const f = voteData.find((x) => x.category === cat); if (!f) return;
+      const o = f.options.find((x) => x.name === optName); if (!o) return;
+
+      card.querySelectorAll('.vote-opt').forEach((b) => b.disabled = true);
+
+      if (!DEMO && HAS_SB) {
+        const { error } = await sb.from('votes').insert({ category: cat, option_name: optName, voter_token: getToken() });
+        if (error) {
+          card.querySelectorAll('.vote-opt').forEach((b) => b.disabled = false);
+          if (error.code === '23505') { toast('You already voted in this category.', 'info'); return; }
+          if (error.message.includes('ended')) toast('Voting has ended.', 'warn');
+          else if (error.message.includes('not started')) toast('Voting has not started yet.', 'warn');
+          else toast('Vote failed: ' + error.message, 'warn');
+          return;
+        }
+        o.votes++; myVotes[cat] = optName;
+        const total = Math.max(1, f.options.reduce((a, x) => a + x.votes, 0));
+        card.querySelectorAll('.vote-opt').forEach((el) => {
+          const op = f.options.find((x) => x.name === el.dataset.opt); if (!op) return;
+          const pct = Math.round(op.votes / total * 100);
+          el.querySelector('.vo-pct').textContent = pct + '% · ' + op.votes + ' vote' + (op.votes === 1 ? '' : 's');
+          const bar = el.querySelector('.vo-bar i'); if (bar) bar.style.width = pct + '%';
+          el.classList.toggle('voted', el.dataset.opt === optName);
+          el.classList.toggle('dim', el.dataset.opt !== optName);
+        });
+      } else {
+        o.votes++; myVotes[cat] = optName;
+        localStorage.setItem('atsu_demo_votes', JSON.stringify(myVotes));
+        renderVote();
+      }
+
+      const r = btn.getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + 20, 26);
+      toast('Vote counted! ✅', 'ok');
+    }
+
+    $('voteRefresh').addEventListener('click', async () => {
+      await loadVoteData(); renderVote(); toast('Live results refreshed ↻', 'info');
+    });
+
+    let bookOpen = false, bookIndex = 0, bookFlipping = false, bookPages = [];
+
+    function buildBookPages() {
+      const pages = [{ type: 'cover' }];
+      if (!yearbook.length) pages.push({ type: 'soon' });
+      else {
+        for (let i = 0; i < yearbook.length; i += 3) pages.push({ type: 'winners', items: yearbook.slice(i, i + 3) });
+        pages.push({ type: 'closing' });
+      }
+      bookPages = pages;
+      if (bookIndex >= pages.length) bookIndex = 0;
+    }
+
+    function renderBookPage() {
+      const p = bookPages[bookIndex]; if (!p) return;
+      if (p.type === 'cover') {
+        $('bookPage').innerHTML =
+          '<div class="page-kicker">ATSU COMMUNITY</div><div class="page-title">Yearbook <em>2026</em></div><div class="page-rule"></div>' +
+          '<div class="page-body"><div class="page-lead">Class of 2026</div>' +
+          '<p class="page-text">From old-gen repfarmers to new-gen slop posters — this is your year.</p>' +
+          '<div class="page-stats"><div><b>19</b><small>categories</small></div><div><b>1</b><small>community</small></div><div><b>∞</b><small>memories</small></div></div></div>' +
+          '<div class="page-foot">📖 Atsu User Yearbook</div>';
+      } else if (p.type === 'soon') {
+        $('bookPage').innerHTML =
+          '<div class="page-kicker">WINNERS</div><div class="page-title">Coming soon</div><div class="page-rule"></div>' +
+          '<p class="page-text">Winners are announced in the first week of January. Voting runs Dec 26–31.</p>' +
+          '<div class="skeleton-lines"><i></i><i></i><i></i><i></i></div><div class="page-foot">✨ Stay tuned</div>';
+      } else if (p.type === 'winners') {
+        const rows = p.items.map((w) =>
+          '<div class="winner-row"><div class="w-cat">' + (CATEGORIES.find((c) => c.name === w.category) || { emoji: '🏆' }).emoji + ' ' + esc(w.category) + '</div>' +
+          '<div class="w-name">' + esc(w.name) + '</div>' +
+          (w.note ? '<div class="w-note">"' + esc(w.note) + '"</div>' : '') + '</div>'
+        ).join('');
+        $('bookPage').innerHTML = '<div class="page-kicker">WINNERS</div><div class="winner-list">' + rows + '</div><div class="page-foot">Class of 2026</div>';
+      } else {
+        $('bookPage').innerHTML =
+          '<div class="page-kicker">THE END</div><div class="page-title">Thank you</div><div class="page-rule"></div>' +
+          '<p class="page-text">Thanks for making Atsu… Atsu. See you in the next yearbook.</p>' +
+          '<div class="page-sign">Sincerely,<br><b>Angel and the gang</b></div><div class="page-foot">✦</div>';
+      }
+      updateBookControls();
+    }
+
+    function updateBookControls() {
+      $('bookPageNum').textContent = (bookIndex + 1) + ' / ' + bookPages.length;
+      $('bookPrev').disabled = bookIndex === 0 || bookFlipping;
+      $('bookNext').disabled = bookIndex === bookPages.length - 1 || bookFlipping;
+      $('bookControls').classList.toggle('hidden', !bookOpen);
+    }
+
+    function flipTo(next, dir) {
+      if (bookFlipping || next < 0 || next >= bookPages.length) return;
+      bookFlipping = true; updateBookControls();
+      const p = $('bookPage');
+      p.style.transition = 'transform .3s cubic-bezier(.4,0,.2,1), opacity .3s ease';
+      p.style.transformOrigin = dir > 0 ? 'left center' : 'right center';
+      p.style.transform = 'rotateY(' + (dir > 0 ? -78 : 78) + 'deg)';
+      p.style.opacity = '0';
+      setTimeout(() => {
+        bookIndex = next; renderBookPage();
+        p.style.transition = 'none';
+        p.style.transform = 'rotateY(' + (dir > 0 ? 78 : -78) + 'deg)';
+        p.style.opacity = '0';
+        void p.offsetWidth;
+        p.style.transition = 'transform .34s cubic-bezier(.2,.8,.2,1), opacity .3s ease';
+        p.style.transform = 'rotateY(0deg)'; p.style.opacity = '1';
+        setTimeout(() => {
+          p.style.transition = ''; p.style.transformOrigin = ''; p.style.transform = ''; p.style.opacity = '';
+          bookFlipping = false; updateBookControls();
+        }, 380);
+      }, 310);
+    }
+
+    $('bookCover').addEventListener('click', () => {
+      if (bookOpen) {
+        bookOpen = false; $('book').classList.remove('open');
+        $('bookHint').textContent = 'Tap the book to open it ✨'; $('bookControls').classList.add('hidden');
+      } else {
+        bookOpen = true; $('book').classList.add('open');
+        $('bookHint').textContent = 'Swipe or use the arrows to flip pages.'; $('bookControls').classList.remove('hidden');
+        const r = $('book').getBoundingClientRect();
+        burst(r.left + r.width / 2, r.top + r.height / 2, 60); updateBookControls();
+      }
+    });
+    $('bookPrev').addEventListener('click', () => flipTo(bookIndex - 1, -1));
+    $('bookNext').addEventListener('click', () => flipTo(bookIndex + 1, 1));
+
+    let tsX = null, tsY = null;
+    $('book').addEventListener('touchstart', (e) => {
+      if (!bookOpen || !e.touches.length) return;
+      tsX = e.touches[0].clientX; tsY = e.touches[0].clientY;
+    }, { passive: true });
+    $('book').addEventListener('touchend', (e) => {
+      if (!bookOpen || tsX === null || !e.changedTouches.length) return;
+      const t = e.changedTouches[0], dx = t.clientX - tsX, dy = t.clientY - tsY; tsX = tsY = null;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) flipTo(bookIndex + 1, 1); else flipTo(bookIndex - 1, -1);
+      }
+    }, { passive: true });
+
+    async function loadYearbook() {
+      if (!HAS_SB) return;
+      const { data } = await sb.from('yearbook').select('category,winner_name,note,sort_order').order('sort_order', { ascending: true });
+      if (data && data.length) {
+        yearbook = data.map((r) => ({ category: r.category, name: r.winner_name, note: r.note || '' }));
+        buildBookPages(); renderBookPage();
+      }
+    }
+
+    async function loadSettings() {
+      if (!HAS_SB) {
+        $('connWarn').classList.remove('hidden');
+        $('connStatus').innerHTML = '⚠️ Local mode';
+        return;
+      }
+      const { data, error } = await sb.from('app_settings').select('*').eq('id', 1).single();
+      if (!error && data) {
+        settings = {
+          phase: data.phase || 'auto',
+          nom_end: data.nom_end || settings.nom_end,
+          vote_end: data.vote_end || settings.vote_end,
+          vote_url: data.vote_url || null,
+          announcement: data.announcement || null
+        };
+        $('connWarn').classList.add('hidden');
+        $('connStatus').innerHTML = '<span style="color:#2d5a43">●</span> Live synced';
+        if (settings.announcement) {
+          const b = $('announceBanner'); b.textContent = settings.announcement; b.classList.remove('hidden');
+        }
+      } else {
+        $('connWarn').classList.remove('hidden');
+        $('connStatus').innerHTML = '⚠️ DB error — local mode';
+      }
+    }
+
+    (async function init() {
+      buildCategorySelect();
+      renderCatGrid();
+      buildBookPages();
+      renderBookPage();
+      renderMyNoms();
+      updateReasonCount();
+      updateTicket(false);
+      await loadSettings();
+      tickCountdown();
+      setInterval(tickCountdown, 1000);
+      switchTab('nominate', true);
+      if (HAS_SB) {
+        loadMyNoms();
+        loadYearbook();
+      }
+    })();
+  </script>
 </body>
 </html>
